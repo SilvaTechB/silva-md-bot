@@ -135,7 +135,7 @@ keith({
               description: "Click to open hosting site",
               currencyCode: "",
               retailerId: "",
-              url: "https://hosting.keithsite.lol",
+              url: "https://host.silvatech.co.ke",
               productImageCount: 1
             },
             businessOwnerJid: "0@s.whatsapp.net"
@@ -166,8 +166,8 @@ keith({
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Hosting Site",
-                url: "https://hosting.keithsite.lol",
-                merchant_url: "https://hosting.keithsite.lol",
+                url: "https://host.silvatech.co.ke",
+                merchant_url: "https://host.silvatech.co.ke",
                 has_multiple_buttons: true
               })
             },
@@ -183,8 +183,8 @@ keith({
           messageParamsJson: JSON.stringify({
             limited_time_offer: {
               text: 'Advert: keith bot hosting site at affordable price',
-              url: 'https://hosting.keithsite.lol',
-              copy_code: 'hosting.keithsite.lol',
+              url: 'https://host.silvatech.co.ke',
+              copy_code: 'https://host.silvatech.co.ke',
               expiration_time: Date.now() + (24 * 60 * 60 * 1000) // Ends tomorrow
             },
             bottom_sheet: {
@@ -196,8 +196,8 @@ keith({
             tap_target_configuration: {
               title: botname || 'Menu',
               description: "WhatsApp Bot",
-              canonical_url: "https://hosting.keithsite.lol",
-              domain: "https://hosting.keithsite.lol",
+              canonical_url: "https://host.silvatech.co.ke",
+              domain: "https://host.silvatech.co.ke",
               button_index: 0
             }
           })
@@ -282,7 +282,7 @@ keith({
   const categories = Object.keys(commandList).sort((a, b) => a.localeCompare(b));
 
   // Start with the URL so WhatsApp triggers the preview
-  let menuText = `https://hosting.keithsite.lol\n\n` +
+  let menuText = `https://host.silvatech.co.ke\n\n` +
     `╰►Hey, ${pushName || 'User'}\n` +
     `╭───〔 *${botname}* 〕──────┈\n` +
     `├──────────────\n` +
@@ -313,7 +313,7 @@ keith({
       extendedTextMessage: {
         endCardTiles: [],
         text: menuText.trim(),
-        matchedText: "https://hosting.keithsite.lol",
+        matchedText: "https://host.silvatech.co.ke",
         description: `Powered by ${botname || 'Keith'}`,
         title: botname || 'Menu',
         previewType: 0,

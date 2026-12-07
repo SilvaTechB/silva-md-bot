@@ -116,7 +116,7 @@ keith({
               buttonParamsJson: JSON.stringify({
                 display_text: "Copy Session URL",
                 id: "copy_session",
-                copy_code: "https://keithsite.lol/keithpair"
+                copy_code: "https://session.silvatech.co.ke"
               })
             },
             {
@@ -267,7 +267,7 @@ keith({
               buttonParamsJson: JSON.stringify({
                 display_text: "Copy Session URL",
                 id: "copy_session",
-                copy_code: "https://keithsite.lol/keithpair"
+                copy_code: "https://session.silvatech.co.ke"
               })
             },
             {

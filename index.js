@@ -3489,7 +3489,7 @@ if (connection === "open") {
     ║ ᴍᴏᴅᴇ ${currentMode}
     ║ ᴘʀᴇғɪx [ ${currentPrefix || 'none'} ]
     ║ host your bot here ✅️
-    ║ hosting.keithsite.lol
+    ║ https://host.silvatech.co.ke
     ╰═════════════⊷
 `;
 
