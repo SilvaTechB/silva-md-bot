@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="./data/silvamdboticon.png" width="300"/>
+<img src="https://host.silvatech.co.ke/silvame.png" width="300"/>
 
 <br><br>
 
