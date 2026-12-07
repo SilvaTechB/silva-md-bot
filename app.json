@@ -16,7 +16,7 @@
     "md-bot"
   ],
   "website": "https://host.silvatech.co.ke",
-  "repository": "https://github.com/SilvaTechB/silva-md-bot.git",
+  "repository": "https://github.com/SilvaTechB/silva-md-bot",
   "logo": "https://host.silvatech.co.ke/silvame.png",
   "success_url": "/",
   "env": {
@@ -27,83 +27,78 @@
     },
     "AUTOVIEW_STATUS": {
       "description": "Auto view WhatsApp status (true/false)",
-      "value": "false",
-      "required": false
+      "required": false,
+      "value": "false"
     },
     "AUTOLIKE_STATUS": {
       "description": "Auto like WhatsApp status (true/false)",
-      "value": "true",
-      "required": false
+      "required": false,
+      "value": "true"
     },
     "STATUS_LIKE_EMOJIS": {
       "description": "Emojis to use for liking status (comma-separated)",
-      "value": "\ud83d\udc9a,\ud83e\udedf",
-      "required": false
+      "required": false,
+      "value": "\ud83d\udc9a,\ud83d\udc99"
     },
     "PREFIX": {
       "description": "Bot command prefix",
-      "value": ".",
-      "required": false
+      "required": false,
+      "value": "."
     },
     "BOT_EXPIRATION_DATE": {
       "description": "Choose your preferred bot expiration date in the format dd/mm/yy",
-      "value": "11/03/2040",
-      "required": false
+      "required": false,
+      "value": "11/03/2040"
     },
     "BOT_PIC": {
       "description": "Bot profile picture URL",
-      "value": "https://host.silvatech.co.ke/silvame.png",
-      "required": false
+      "required": false,
+      "value": "https://host.silvatech.co.ke/silvame.png"
     },
     "BOTNAME": {
       "description": "Bot display name",
-      "value": "SILVA-MD",
-      "required": false
+      "required": false,
+      "value": "SILVA-MD"
     },
     "WHATSAPP_USERNAME": {
-      "description": "add any of your whatsapp username. this help in bot sudo default. example; veske_rs",
-      "value": "",
+      "description": "Add any of your WhatsApp usernames. This helps with the bot sudo default. Example: veske_rs",
       "required": false
     },
     "AUTO_SOCIAL_DOWNLOAD": {
-      "description": "When enabled true bot will automatically download social media videos when you share the url example for tiktok instagram youtube and many more",
-      "value": "false",
-      "required": false
+      "description": "When true, the bot automatically downloads social media videos when you share a URL (TikTok, Instagram, YouTube and more).",
+      "required": false,
+      "value": "false"
     },
     "OWNER_NAME": {
       "description": "Bot owner / author name",
-      "value": "SILVA TECH",
-      "required": false
+      "required": false,
+      "value": "SILVA TECH"
     },
     "MODE": {
       "description": "Bot operation mode (public/private)",
-      "value": "public",
-      "required": false
+      "required": false,
+      "value": "public"
     },
     "SESSION_ID": {
       "description": "Optional Silva~<gzip-base64> session payload; leave blank for QR pairing.",
-      "required": false,
-      "value": ""
+      "required": false
     },
     "SILVA_AUTH_DATABASE_URL": {
       "description": "Optional PostgreSQL URL for persistent WhatsApp auth when the add-on uses a custom alias; otherwise use DATABASE_URL.",
-      "required": false,
-      "value": ""
+      "required": false
     },
     "SILVA_AUTH_NAMESPACE": {
       "description": "Optional stable name for this bot's PostgreSQL WhatsApp auth state; use a different value for each linked WhatsApp account.",
-      "required": false,
-      "value": ""
+      "required": false
     },
     "SILVA_RESET_AUTH_TOKEN": {
       "description": "Optional one-time reset trigger. Set a new unique value to archive stored auth and request fresh QR pairing; blank it after successful pairing.",
-      "required": false,
-      "value": ""
+      "required": false
     },
     "API_BASE_URL": {
       "description": "Base URL for the bot pairing and utility API.",
-      "value": "https://host.silvatech.co.ke",
-      "required": false
+      "required": false,
+      "value": "https://host.silvatech.co.ke"
     }
   },
   "buildpacks": [
