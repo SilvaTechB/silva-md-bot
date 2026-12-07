@@ -1,6 +1,6 @@
 {
-  "name": "SILVA-MD",
-  "description": "This is a simple whatsapp bot built with nodejs to make your WhatsApp enjoyable",
+  "name": "silva-md",
+  "description": "SILVA MD is a Node.js WhatsApp bot that automates chats, status updates, media downloads and group moderation.",
   "keywords": [
     "silva-md",
     "bot",
@@ -38,7 +38,7 @@
     "STATUS_LIKE_EMOJIS": {
       "description": "Emojis to use for liking status (comma-separated)",
       "required": false,
-      "value": "\ud83d\udc9a,\ud83d\udc99"
+      "value": "💚,💙"
     },
     "PREFIX": {
       "description": "Bot command prefix",
@@ -74,7 +74,7 @@
       "required": false,
       "value": "SILVA TECH"
     },
-    "MODE": {
+    "BOT_MODE": {
       "description": "Bot operation mode (public/private)",
       "required": false,
       "value": "public"
@@ -103,7 +103,7 @@
   },
   "buildpacks": [
     {
-      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs"
     }
   ],
   "stack": "heroku-24",

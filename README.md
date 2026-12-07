@@ -78,7 +78,7 @@
 | Platform | Badge | Notes |
 |:--------:|:-----:|:------|
 | <img src="https://img.shields.io/badge/Silva%20Host-Official-FF00A6?style=flat-square&logo=server&logoColor=white" /> | [![Deploy on Silva Host](https://img.shields.io/badge/Deploy%20Now-Silva%20Host-FF00A6?style=for-the-badge&logo=icloud&logoColor=white)](https://host.silvatech.co.ke/new?template=https://github.com/SilvaTechB/silva-md-bot) | ⭐ Official · Easiest · Optimized |
-| <img src="https://img.shields.io/badge/Heroku-430098?style=flat-square&logo=heroku&logoColor=white" /> | [![Deploy on Heroku](https://img.shields.io/badge/Deploy%20Now-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://silva-md-fork-checker.vercel.app/) | 24/7 uptime · Auto-restart |
+| <img src="https://img.shields.io/badge/Heroku-430098?style=flat-square&logo=heroku&logoColor=white" /> | [![Deploy on Heroku](https://img.shields.io/badge/Deploy%20Now-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://www.heroku.com/deploy?template=https://github.com/SilvaTechB/silva-md-bot) | 24/7 uptime · Auto-restart |
 | <img src="https://img.shields.io/badge/Railway-0B0D0E?style=flat-square&logo=railway&logoColor=white" /> | [![Deploy on Railway](https://img.shields.io/badge/Deploy%20Now-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.app/new) | $5 free credits/month |
 | <img src="https://img.shields.io/badge/Koyeb-121212?style=flat-square&logo=koyeb&logoColor=white" /> | [![Deploy on Koyeb](https://img.shields.io/badge/Deploy%20Now-Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white)](https://app.koyeb.com) | Free tier · No cold-starts |
 | <img src="https://img.shields.io/badge/Replit-F26207?style=flat-square&logo=replit&logoColor=white" /> | [![Deploy on Replit](https://img.shields.io/badge/Deploy%20Now-Replit-F26207?style=for-the-badge&logo=replit&logoColor=white)](https://replit.com) | Browser IDE · Edit live |
@@ -110,11 +110,13 @@
 
 | Step | Action |
 |:----:|--------|
-| **1** | [Fork the repo](https://github.com/SilvaTechB/silva-md-bot/fork) to your GitHub |
-| **2** | Open [silva-md-fork-checker.vercel.app](https://silva-md-fork-checker.vercel.app/) → click **Deploy to Heroku** |
-| **3** | Fill in `SESSION_ID`, `OWNER_NUMBER`, `BOT_NAME` |
+| **1** | Open the [Deploy to Heroku](https://www.heroku.com/deploy?template=https://github.com/SilvaTechB/silva-md-bot) button (no fork needed) |
+| **2** | Enter an **app name in lowercase** — Heroku rejects names with uppercase letters, so keep the prefilled `silva-md` or add a suffix like `silva-md-yourname` |
+| **3** | Fill in `SESSION_ID`, `OWNER_NUMBER`, `BOTNAME` |
 | **4** | Click **Deploy App** — wait ~2 minutes |
 | **5** | Go to **More → View Logs** → confirm `✅ Connected to WhatsApp` |
+
+> **Note:** the `heroku-postgresql:essential-0` add-on is a paid plan, so your Heroku account needs a verified payment method. Without it, Heroku stops at *App creation failed*.
 
 </details>
 
