@@ -132,7 +132,7 @@ const box = (title, msg) => `*${title}*\n\n${String(msg)}`;
 keith({
   pattern: "run",
   aliases: ["runplugin"],
-  description: "Reply to a SILVA-MD plugin (text or .js file) to execute it and see its response (Owner only)",
+  description: "Reply to a Keith-MD plugin (text or .js file) to execute it and see its response (Owner only)",
   category: "dev",
   filename: __filename
 }, async (from, client, conText) => {

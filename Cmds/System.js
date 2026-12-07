@@ -34,11 +34,16 @@ keith({
   category: "System",
   description: "Show bot runtime",
   filename: __filename
-}, async (from, client, { botname, reply, mek }) => {
+}, async (from, client, { botname, reply }) => {
   try {
     const uptimeText = `${botname} uptime is: ${formatUptime(process.uptime())}`;
 
-    await client.sendMessage(from, { text: uptimeText }, { quoted: mek });
+    await client.sendInappSignup(from, {
+      text: uptimeText,
+      title: botname,
+      subtitle: "Uptime Monitor",
+      footer: "Runtime Tracker"
+    });
   } catch (err) {
     console.error("Uptime error:", err);
     await reply(`Error: ${err.message}`);
@@ -64,9 +69,12 @@ keith({
 
     const pingSpeed = Date.now() - msgTime;
 
-    await client.sendMessage(from, {
-      text: `${botname} speed\n\n${pingSpeed} ms`
-    }, { quoted: mek });
+    await client.sendInappSignup(from, {
+      text: `${botname} speed\n\n${pingSpeed} ms`,
+      title: botname,
+      subtitle: "Ping Test",
+      footer: "Latency Monitor"
+    });
   } catch (err) {
     console.error("Ping error:", err);
     await reply(`Error: ${err.message}`);

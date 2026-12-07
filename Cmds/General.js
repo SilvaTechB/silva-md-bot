@@ -31,7 +31,7 @@ keith({
 }, async (from, client, conText) => {
   const { mek, reply, dev, author } = conText;
 
-  
+
   const vcard =
     'BEGIN:VCARD\n' +
     'VERSION:3.0\n' +
@@ -61,12 +61,15 @@ keith({
 }, async (from, client, conText) => {
   const { mek, reply } = conText;
 
-  const ownerNumber = String(conText.dev || '254755257907').replace(/\D/g, '');
   const devContacts = [
-    { name: 'SILVA TECH', number: ownerNumber }
+    { name: 'Keith', number: '254786989022' },
+    { name: 'Keith 2', number: '254140480956' },
+    { name: 'Keith 3', number: '254748387615' },
+    { name: 'Keith 4', number: '254796299159' },
+    { name: 'Keith 5', number: '254110190196' }
   ];
 
-  
+
 
   // Build vCards for all developers
   const vcards = devContacts.map(contact =>
@@ -222,7 +225,7 @@ keith({
   const { mek, q, reply } = conText;
 
   if (!q) {
-    return reply("📌 Provide a GitHub repo URL.\nExample: .gitclone https://github.com/SilvaTechB/silva-md-bot");
+    return reply("📌 Provide a GitHub repo URL.\nExample: .gitclone https://github.com/Keithkeizzah/KEITH-MD");
   }
 
   try {

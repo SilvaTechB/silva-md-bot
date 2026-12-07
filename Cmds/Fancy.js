@@ -28,12 +28,12 @@ keith({
   filename: __filename
 }, async (from, client, { mek, reply, q }) => {
   if (!q) {
-    return reply("📌 Usage: .vcard <name> <number>\nExample: .vcard SILVA TECH 254755257907");
+    return reply("📌 Usage: .vcard <name> <number>\nExample: .vcard Keith 254796299159");
   }
 
   const args = q.trim().split(/\s+/);
   if (args.length < 2) {
-    return reply("❌ Please provide both a name and a number.\nExample: .vcard SILVA TECH 254755257907");
+    return reply("❌ Please provide both a name and a number.\nExample: .vcard Keith 254796299159");
   }
 
   // Extract number and name
@@ -137,7 +137,7 @@ keith({
   const { mek, q, reply } = conText;
 
   if (!q) {
-    return reply("📌 Provide a repo URL.\nExample:\n.gitclone https://github.com/SilvaTechB/silva-md-bot");
+    return reply("📌 Provide a repo URL.\nExamples:\n.gitclone https://github.com/Keithkeizzah/KEITH-MD\n.gitclone https://gitlab.com/Keithkeizzah/T-BOT");
   }
 
   try {
@@ -278,7 +278,7 @@ async (from, client, conText) => {
     reply("⚠️ An error occurred while fetching fancy styles.");
   }
 });
-    
+
 //========================================================================================================================
 
 //========================================================================================================================

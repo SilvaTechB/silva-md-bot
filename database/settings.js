@@ -83,8 +83,7 @@ const SettingsDB = database.define('settings', {
 
 async function initSettingsDB() {
     try {
-        // Avoid SQLite alter-table rebuilds on each restart; these can fail on existing backup tables.
-        await SettingsDB.sync();
+        await SettingsDB.sync({ alter: true });
         console.log('Settings table ready');
 
         const count = await SettingsDB.count();

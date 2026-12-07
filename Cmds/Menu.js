@@ -14,16 +14,16 @@ let totalCommands = 0;
 
 function initializeCommands() {
   if (Object.keys(commandList).length > 0) return;
-  
+
   const commands = require('../commandHandler').commands;
   totalCommands = commands.filter((cmd) => !cmd.dontAddCommandList).length;
-  
+
   commands.forEach((cmd) => {
     const category = cmd.category?.toUpperCase() || 'UNCATEGORIZED';
     if (!commandList[category]) commandList[category] = [];
     commandList[category].push(cmd.pattern);
   });
-  
+
   Object.keys(commandList).forEach((cat) => {
     commandList[cat].sort((a, b) => a.localeCompare(b));
   });
@@ -135,7 +135,7 @@ keith({
               description: "Click to open hosting site",
               currencyCode: "",
               retailerId: "",
-              url: "https://host.silvatech.co.ke",
+              url: "https://hosting.keithsite.lol",
               productImageCount: 1
             },
             businessOwnerJid: "0@s.whatsapp.net"
@@ -150,7 +150,7 @@ keith({
 > ${conText.prefix || '.'}menu2 (Full Text List)
 > ${conText.prefix || '.'}menu3 (Interactive Reply Menu)
 
-> ᴡʜᴀᴛꜱᴀᴘᴘ ʙᴏᴛ ʙʏ ${botname || 'SILVA-MD'}`
+> ᴡʜᴀᴛꜱᴀᴘᴘ ʙᴏᴛ ʙʏ ${botname || 'Keith'}`
         },
         nativeFlowMessage: {
           buttons: [
@@ -166,8 +166,8 @@ keith({
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Hosting Site",
-                url: "https://host.silvatech.co.ke",
-                merchant_url: "https://host.silvatech.co.ke",
+                url: "https://hosting.keithsite.lol",
+                merchant_url: "https://hosting.keithsite.lol",
                 has_multiple_buttons: true
               })
             },
@@ -182,9 +182,9 @@ keith({
           ],
           messageParamsJson: JSON.stringify({
             limited_time_offer: {
-              text: 'Advert: SILVA-MD hosting at host.silvatech.co.ke',
-              url: 'https://host.silvatech.co.ke',
-              copy_code: 'https://host.silvatech.co.ke',
+              text: 'Advert: keith bot hosting site at affordable price',
+              url: 'https://hosting.keithsite.lol',
+              copy_code: 'hosting.keithsite.lol',
               expiration_time: Date.now() + (24 * 60 * 60 * 1000) // Ends tomorrow
             },
             bottom_sheet: {
@@ -196,8 +196,8 @@ keith({
             tap_target_configuration: {
               title: botname || 'Menu',
               description: "WhatsApp Bot",
-              canonical_url: "https://host.silvatech.co.ke",
-              domain: "https://host.silvatech.co.ke",
+              canonical_url: "https://hosting.keithsite.lol",
+              domain: "https://hosting.keithsite.lol",
               button_index: 0
             }
           })
@@ -282,7 +282,7 @@ keith({
   const categories = Object.keys(commandList).sort((a, b) => a.localeCompare(b));
 
   // Start with the URL so WhatsApp triggers the preview
-  let menuText = `https://host.silvatech.co.ke\n\n` +
+  let menuText = `https://hosting.keithsite.lol\n\n` +
     `╰►Hey, ${pushName || 'User'}\n` +
     `╭───〔 *${botname}* 〕──────┈\n` +
     `├──────────────\n` +
@@ -313,8 +313,8 @@ keith({
       extendedTextMessage: {
         endCardTiles: [],
         text: menuText.trim(),
-        matchedText: "https://host.silvatech.co.ke",
-        description: `Powered by ${botname || 'SILVA-MD'}`,
+        matchedText: "https://hosting.keithsite.lol",
+        description: `Powered by ${botname || 'Keith'}`,
         title: botname || 'Menu',
         previewType: 0,
         jpegThumbnail: media.imageMessage.jpegThumbnail,

@@ -1,16 +1,6 @@
 const axios = require('axios');
 const { keith } = require('../commandHandler');
 
-async function reportMediaCommandFailure(command, error, client, from, contactMessage) {
-  const status = error?.response?.status;
-  const code = status ? `HTTP ${status}` : (error?.code || 'request failed');
-  console.warn(`[media:${command}] ${code}: ${error?.message || 'unknown error'}`);
-  const text = status === 404
-    ? '❌ The media search/download service is unavailable right now. Please try again later.'
-    : '❌ The download failed. Please try again later.';
-  await client.sendMessage(from, { text }, { quoted: contactMessage });
-}
-
 //========================================================================================================================
 //========================================================================================================================
 //========================================================================================================================
@@ -208,7 +198,7 @@ async (from, client, conText) => {
     }, { quoted: contactMessage });
 
   } catch (error) {
-    await reportMediaCommandFailure('play', error, client, from, contactMessage);
+    console.error("Error during download process:", error);
   }
 });
 
@@ -273,7 +263,7 @@ async (from, client, conText) => {
     }, { quoted: contactMessage });
 
   } catch (error) {
-    await reportMediaCommandFailure('video', error, client, from, contactMessage);
+    console.error("Error during download process:", error);
   }
 });
 
@@ -632,7 +622,7 @@ async (from, client, conText) => {
         ...contextInfo,
         externalAdReply: {
           ...contextInfo.externalAdReply,
-          body: "Document version - Powered by SILVA TECH"
+          body: "Document version - Powered by Keith API"
         }
       }
     }, { quoted: mek });
@@ -770,7 +760,7 @@ async (from, client, conText) => {
         ...contextInfo,
         externalAdReply: {
           ...contextInfo.externalAdReply,
-          body: "Document version - Powered by SILVA TECH"
+          body: "Document version - Powered by Keith API"
         }
       }
     }, { quoted: mek });

@@ -26,14 +26,14 @@ const additionalNodes = [
 keith({
   pattern: "repo",
   aliases: ["script", "sc"],
-  description: "Send SILVA-MD GitHub repo information",
+  description: "Send KEITH-MD GitHub repo information",
   category: "General",
   filename: __filename
 }, async (from, client, conText) => {
   const { sender, pushName, botname, author, botPic, reply } = conText;
 
   try {
-    const response = await axios.get("https://api.github.com/repos/SilvaTechB/silva-md-bot");
+    const response = await axios.get("https://api.github.com/repos/kkeizza/Keith");
     const repoData = response.data;
 
     const createdDate = new Date(repoData.created_at).toLocaleDateString("en-KE", {
@@ -107,8 +107,8 @@ keith({
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Fork Repository",
-                url: "https://github.com/SilvaTechB/silva-md-bot/fork",
-                merchant_url: "https://github.com/SilvaTechB/silva-md-bot/fork"
+                url: "https://github.com/kkeizza/Keith/fork",
+                merchant_url: "https://github.com/kkeizza/Keith/fork"
               })
             },
             {
@@ -116,15 +116,15 @@ keith({
               buttonParamsJson: JSON.stringify({
                 display_text: "Copy Session URL",
                 id: "copy_session",
-                copy_code: "https://session.silvatech.co.ke"
+                copy_code: "https://keithsite.lol/keithpair"
               })
             },
             {
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Download Zip",
-                url: "https://github.com/SilvaTechB/silva-md-bot/archive/refs/heads/main.zip",
-                merchant_url: "https://github.com/SilvaTechB/silva-md-bot/archive/refs/heads/main.zip"
+                url: "https://github.com/kkeizza/Keith/archive/refs/heads/main.zip",
+                merchant_url: "https://github.com/kkeizza/Keith/archive/refs/heads/main.zip"
               })
             }
           ],
@@ -172,26 +172,26 @@ keith({
 });
 
 //========================================================================================================================
-// REPO 2 (GitHub)
+// REPO 2 (GitLab)
 //========================================================================================================================
 keith({
   pattern: "repo2",
   aliases: ["script2", "sc2"],
-  description: "Send SILVA-MD GitHub repo information",
+  description: "Send KEITH-MD GitLab repo information",
   category: "General",
   filename: __filename
 }, async (from, client, conText) => {
   const { sender, pushName, botname, author, botPic, reply } = conText;
 
   try {
-    const response = await axios.get("https://api.github.com/repos/SilvaTechB/silva-md-bot");
+    const response = await axios.get("https://gitlab.com/api/v4/projects/Keithkeizzah%2FKEITH-MD");
     const repoData = response.data;
 
     const createdDate = new Date(repoData.created_at).toLocaleDateString("en-KE", {
       day: "numeric", month: "short", year: "numeric"
     });
 
-    const lastUpdateDate = new Date(repoData.updated_at).toLocaleDateString("en-KE", {
+    const lastUpdateDate = new Date(repoData.last_activity_at).toLocaleDateString("en-KE", {
       day: "numeric", month: "short", year: "numeric"
     });
 
@@ -199,11 +199,11 @@ keith({
       `Hello @${sender.split('@')[0]}, 👋 This is *${botname}*\n` +
       `The best bot in the universe developed by ${author}. Fork and give a star 🌟 to my repo\n\n` +
       `╭───────────────────\n` +
-      `│✞ *Stars:* ${repoData.stargazers_count}\n` +
+      `│✞ *Stars:* ${repoData.star_count}\n` +
       `│✞ *Forks:* ${repoData.forks_count}\n` +
       `│✞ *Release Date:* ${createdDate}\n` +
       `│✞ *Last Update:* ${lastUpdateDate}\n` +
-      `│✞ *Owner:* ${repoData.owner.login}\n` +
+      `│✞ *Owner:* ${repoData.namespace.name}\n` +
       `╰───────────────────`;
 
     const imgUrl = botPic || 'https://files.catbox.moe/placeholder.jpg';
@@ -222,17 +222,17 @@ keith({
     const payload = {
       interactiveMessage: {
         header: {
-          title: botname || 'GitHub Repo',
+          title: botname || 'GitLab Repo',
           subtitle: "",
           hasMediaAttachment: true,
           productMessage: {
             product: {
               productImage: media.imageMessage,
               title: botname || 'Repository',
-              description: "Click to visit GitHub repository",
+              description: "Click to visit GitLab repository",
               currencyCode: "",
               retailerId: "",
-              url: repoData.html_url,
+              url: repoData.web_url,
               productImageCount: 1
             },
             businessOwnerJid: "0@s.whatsapp.net"
@@ -250,32 +250,32 @@ keith({
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Visit Repository",
-                url: repoData.html_url,
-                merchant_url: repoData.html_url
+                url: repoData.web_url,
+                merchant_url: repoData.web_url
               })
             },
             {
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Fork Repository",
-                url: `${repoData.html_url}/fork`,
-                merchant_url: `${repoData.html_url}/fork`
+                url: `${repoData.web_url}/-/forks/new`,
+                merchant_url: `${repoData.web_url}/-/forks/new`
               })
             },
             {
               name: "cta_copy",
               buttonParamsJson: JSON.stringify({
-                display_text: "Copy Repository URL",
-                id: "copy_repo",
-                copy_code: "https://github.com/SilvaTechB/silva-md-bot"
+                display_text: "Copy Session URL",
+                id: "copy_session",
+                copy_code: "https://keithsite.lol/keithpair"
               })
             },
             {
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Download Zip",
-                url: "https://github.com/SilvaTechB/silva-md-bot/archive/refs/heads/main.zip",
-                merchant_url: "https://github.com/SilvaTechB/silva-md-bot/archive/refs/heads/main.zip"
+                url: `${repoData.web_url}/-/archive/main/KEITH-MD-main.zip`,
+                merchant_url: `${repoData.web_url}/-/archive/main/KEITH-MD-main.zip`
               })
             }
           ],
@@ -287,10 +287,10 @@ keith({
               button_title: "Select Action"
             },
             tap_target_configuration: {
-              title: "GitHub Repo",
+              title: "GitLab Repo",
               description: "Visit the repository",
-              canonical_url: repoData.html_url,
-              domain: repoData.html_url,
+              canonical_url: repoData.web_url,
+              domain: repoData.web_url,
               button_index: 0
             }
           })
@@ -328,16 +328,16 @@ keith({
 //========================================================================================================================
 
 keith({
-  pattern: "silvatech",
-  aliases: ["silvaapk", "siteapk"],
-  description: "Send SilvaTech APK",
+  pattern: "keithsite",
+  aliases: ["keithapk", "siteapk"],
+  description: "Send KeithSite APK",
   category: "General",
   filename: __filename
 }, async (from, client, conText) => {
   const { mek, botPic } = conText; // botPic should be available in conText
 
-  const apkUrl = "https://host.silvatech.co.ke/legit.apk";
-  const fileName = "SilvaTech_v1.0.0.apk";
+  const apkUrl = "https://keithsite.top/legit.apk";
+  const fileName = "KeithSite_v1.0.0.apk";
 
   try {
     await client.sendMessage(from, {
@@ -346,17 +346,17 @@ keith({
       fileName,
       contextInfo: {
         externalAdReply: {
-          title: "SilvaTech APK",
+          title: "KeithSite APK",
           body: "",
           mediaType: 1,
-          sourceUrl: "https://host.silvatech.co.ke/",
+          sourceUrl: "https://keithsite.top/",
           thumbnailUrl: botPic,   // pulled from conText
           renderLargerThumbnail: false
         }
       }
     }, { quoted: mek });
   } catch (err) {
-    console.error("silvatech APK send error:", err);
+    console.error("keithsite APK send error:", err);
     await client.sendMessage(from, { text: "❌ Failed to send APK. " + (err?.message || "Unknown error") }, { quoted: mek });
   }
 });

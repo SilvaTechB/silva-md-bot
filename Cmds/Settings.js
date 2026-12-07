@@ -19,23 +19,23 @@ const { updateSettings, getSettings } = require('../database/settings');
 
 
 // ==================== DATABASE IMPORTS ====================
-const { 
-    getAntiSpamSettings, 
-    updateAntiSpamSettings, 
+const {
+    getAntiSpamSettings,
+    updateAntiSpamSettings,
     getAllAntiSpamGroups,
     clearAllGroupMessages,
     clearAllSpamWarns
 } = require('../database/antispam');
 
-const { 
-    getAntiCallSettings, 
+const {
+    getAntiCallSettings,
     updateAntiCallSettings,
     clearAllCallWarns
 } = require('../database/anticall');
 
-const { 
-    getAutoBlockSettings, 
-    updateAutoBlockSettings, 
+const {
+    getAutoBlockSettings,
+    updateAutoBlockSettings,
     addTriggerWord,
     removeTriggerWord,
     getTriggerWords,
@@ -43,9 +43,9 @@ const {
     clearAllBlockWarns
 } = require('../database/autoblock');
 
-const { 
-    getAntiBadSettings, 
-    updateAntiBadSettings, 
+const {
+    getAntiBadSettings,
+    updateAntiBadSettings,
     getAllAntiBadGroups,
     addBadWord,
     removeBadWord,
@@ -54,63 +54,63 @@ const {
     clearAllBadWarns
 } = require('../database/antibad');
 
-const { 
-    getAntiTagSettings, 
-    updateAntiTagSettings, 
+const {
+    getAntiTagSettings,
+    updateAntiTagSettings,
     getAllAntiTagGroups,
     clearAllTagWarns,
-    toggleAntiTag 
+    toggleAntiTag
 } = require('../database/antitag');
 
-const { 
-    getAntiStickerSettings, 
-    updateAntiStickerSettings, 
+const {
+    getAntiStickerSettings,
+    updateAntiStickerSettings,
     getAllAntiStickerGroups,
     clearAllStickerWarns,
-    toggleAntiSticker 
+    toggleAntiSticker
 } = require('../database/antisticker');
 
-const { 
-    getChatbotSettings, 
-    updateChatbotSettings, 
-    clearConversationHistory, 
-    getConversationHistory, 
+const {
+    getChatbotSettings,
+    updateChatbotSettings,
+    clearConversationHistory,
+    getConversationHistory,
     getAllActiveChatbots
 } = require('../database/chatbot');
 
-const { 
-    getGroupEventsSettings, 
+const {
+    getGroupEventsSettings,
     updateGroupEventsSettings,
     getAllGroupEventsGroups
 } = require('../database/groupevents');
 
-const { 
-    getAntiStatusMentionSettings, 
-    updateAntiStatusMentionSettings, 
+const {
+    getAntiStatusMentionSettings,
+    updateAntiStatusMentionSettings,
     getAllAntiStatusMentionGroups,
     clearAllStatusWarns,
-    toggleAntiStatusMention 
+    toggleAntiStatusMention
 } = require('../database/antistatusmention');
 
-const { 
-    getAntiLinkSettings, 
-    updateAntiLinkSettings, 
+const {
+    getAntiLinkSettings,
+    updateAntiLinkSettings,
     getAllAntiLinkGroups,
     clearAllWarns,
-    toggleAntiLink 
+    toggleAntiLink
 } = require('../database/antilink');
 
 
-    
-    
 
 
-const { 
-    getAntiBotSettings, 
-    updateAntiBotSettings, 
+
+
+const {
+    getAntiBotSettings,
+    updateAntiBotSettings,
     getAllAntiBotGroups,
     clearAllBotWarns,
-    toggleAntiBot 
+    toggleAntiBot
 } = require('../database/antibots');
 
 
@@ -139,10 +139,10 @@ async (from, client, conText) => {
   if (!newStatus) {
     const statusEmoji = currentStatus === "true" ? "✅" : "❌";
     const statusText = currentStatus === "true" ? "ENABLED" : "DISABLED";
-    
+
     let message = `*📱 Auto Social Download*\n\n`;
     message += `${statusEmoji} *Current Status:* ${statusText}\n\n`;
-    
+
     if (currentStatus === "true") {
       message += `*Active Features:*\n`;
       message += `▸ TikTok videos will be auto-downloaded\n`;
@@ -156,9 +156,9 @@ async (from, client, conText) => {
       message += `The bot will NOT automatically download social media links.\n\n`;
       message += `*To enable:* \`${botSettings.prefix}autosocial on\`\n`;
     }
-    
+
     message += `\n*Usage:* \`${botSettings.prefix}autosocial <on/off>\``;
-    
+
     return reply(message);
   }
 
@@ -181,19 +181,19 @@ async (from, client, conText) => {
     try {
       // Update settings in database
       await updateSettings({ autosocialdownload: booleanStatus });
-      
+
       // Refresh botSettings in context
       const updatedSettings = await getSettings();
       conText.botSettings.autosocialdownload = updatedSettings.autosocialdownload;
-      
+
       const statusEmoji = booleanStatus === "true" ? "✅" : "❌";
       const statusText = booleanStatus === "true" ? "ENABLED" : "DISABLED";
       const actionText = booleanStatus === "true" ? "enabled" : "disabled";
-      
+
       let message = `${statusEmoji} *Auto Social Download ${statusText}*\n\n`;
       message += `Auto downloading of social media content has been ${actionText}.\n`;
       message += `*Database updated successfully!*\n\n`;
-      
+
       if (booleanStatus === "true") {
         message += `*Now auto-detecting:*\n`;
         message += `▸ TikTok\n▸ Instagram\n▸ Facebook\n▸ YouTube\n▸ Twitter/X\n\n`;
@@ -203,9 +203,9 @@ async (from, client, conText) => {
         message += `The bot will no longer auto-download social media content.\n\n`;
         message += `*To enable:* \`${botSettings.prefix}autosocial on\``;
       }
-      
+
       return reply(message);
-      
+
     } catch (error) {
       console.error('Auto social download update error:', error);
       return reply("❌ Failed to update auto social download settings in database!");
@@ -246,7 +246,7 @@ async (from, client, conText) => {
     if (subcommand === 'list') {
         const allGroups = await getAllAntiBotGroups();
         if (allGroups.length === 0) return reply("📋 No groups have anti-bot enabled.");
-        
+
         let listMessage = "*🤖 Anti-Bot Active Groups*\n\n";
         for (let i = 0; i < allGroups.length; i++) {
             const group = allGroups[i];
@@ -409,7 +409,7 @@ keith({
         // Get counts for dynamic data
         const triggerWords = await getTriggerWords();
         const badWords = await getBadWords(from);
-        
+
         // Format all settings
         let settingsList = `*🤖 BOT SETTINGS DASHBOARD*\n`;
         settingsList += `📊 *Complete Configuration Overview*\n\n`;
@@ -427,38 +427,38 @@ keith({
 
         // 2. PROTECTION SETTINGS
         settingsList += `*🛡️ PROTECTION SETTINGS*\n`;
-        
+
         // Anti-Delete
         settingsList += `├─ Anti-Delete: ${antiDelete.status ? '✅ ON' : '❌ OFF'}\n`;
-        
+
         // Anti-Spam
         const spamStatus = antiSpam?.status === 'on' ? '✅ ON' : '❌ OFF';
         settingsList += `├─ Anti-Spam: ${spamStatus} (${antiSpam?.action || 'warn'}, ${antiSpam?.message_limit || 5}msgs/${antiSpam?.time_window || 5}s)\n`;
-        
+
         // Anti-Call
         const callStatus = antiCall?.status ? '✅ ON' : '❌ OFF';
         settingsList += `├─ Anti-Call: ${callStatus} (${antiCall?.action || 'reject'}, limit:${antiCall?.warn_limit || 3})\n`;
-        
+
         // Auto-Block
         const blockStatus = autoBlock?.status === 'on' ? '✅ ON' : '❌ OFF';
         settingsList += `├─ Auto-Block: ${blockStatus} (${autoBlock?.action || 'block'}, words:${triggerWords.length})\n`;
-        
+
         // Anti-Bad
         const badStatus = antiBad?.status === 'on' ? '✅ ON' : '❌ OFF';
         settingsList += `├─ Anti-Bad Words: ${badStatus} (${antiBad?.action || 'delete'}, filter:${antiBad?.filter_type || 'normal'}, words:${badWords.length})\n`;
-        
+
         // Anti-Tag
         const tagStatus = antiTag?.status === 'on' ? '✅ ON' : '❌ OFF';
         settingsList += `├─ Anti-Tag: ${tagStatus} (${antiTag?.action || 'delete'}, allowed:${antiTag?.allowed_mentions || 0})\n`;
-        
+
         // Anti-Sticker
         const stickerStatus = antiSticker?.status === 'on' ? '✅ ON' : '❌ OFF';
         settingsList += `├─ Anti-Sticker: ${stickerStatus} (${antiSticker?.action || 'delete'})\n`;
-        
+
         // Anti-Status-Mention
         const statusMentionStatus = antiStatusMention?.status === 'on' ? '✅ ON' : '❌ OFF';
         settingsList += `├─ Anti-Status-Mention: ${statusMentionStatus} (${antiStatusMention?.action || 'warn'})\n`;
-        
+
         // Anti-Link
         const linkStatus = antiLink?.status === 'on' ? '✅ ON' : '❌ OFF';
         settingsList += `└─ Anti-Link: ${linkStatus} (${antiLink?.action || 'warn'})\n\n`;
@@ -559,7 +559,7 @@ async (from, client, conText) => {
     if (subcommand === 'list') {
         const allGroups = await getAllAntiSpamGroups();
         if (allGroups.length === 0) return reply("📋 No groups have anti-spam enabled.");
-        
+
         let listMessage = "*🛡️ Anti-Spam Active Groups*\n\n";
         for (let i = 0; i < allGroups.length; i++) {
             const group = allGroups[i];
@@ -901,7 +901,7 @@ async (from, client, conText) => {
         if (!isSuperUser) return reply("❌ Only owner can view all groups!");
         const allGroups = await getAllAntiBadGroups();
         if (allGroups.length === 0) return reply("📋 No groups have anti-bad enabled.");
-        
+
         let listMessage = "*🔞 Anti-Bad Active Groups*\n\n";
         for (let i = 0; i < allGroups.length; i++) {
             const group = allGroups[i];
@@ -1048,7 +1048,7 @@ async (from, client, conText) => {
     if (subcommand === 'list') {
         const allGroups = await getAllAntiTagGroups();
         if (allGroups.length === 0) return reply("📋 No groups have anti-tag enabled.");
-        
+
         let listMessage = "*🚫 Anti-Tag Active Groups*\n\n";
         for (let i = 0; i < allGroups.length; i++) {
             const group = allGroups[i];
@@ -1162,7 +1162,7 @@ async (from, client, conText) => {
     if (subcommand === 'list') {
         const allGroups = await getAllAntiStickerGroups();
         if (allGroups.length === 0) return reply("📋 No groups have anti-sticker enabled.");
-        
+
         let listMessage = "*🚫 Anti-Sticker Active Groups*\n\n";
         for (let i = 0; i < allGroups.length; i++) {
             const group = allGroups[i];
@@ -1260,7 +1260,7 @@ async (from, client, conText) => {
     if (subcommand === 'list') {
         const activeChats = await getAllActiveChatbots();
         if (activeChats.length === 0) return reply("📋 No active chatbots found.");
-        
+
         let listMessage = "*🤖 Active Chatbots*\n\n";
         for (let i = 0; i < activeChats.length; i++) {
             const chat = activeChats[i];
@@ -1352,7 +1352,7 @@ async (from, client, conText) => {
         const allGroups = await getAllGroupEventsGroups();
         const activeGroups = allGroups.filter(g => g.enabled === true);
         if (activeGroups.length === 0) return reply("📋 No groups have events enabled.");
-        
+
         let listMessage = "*🎉 Active Events Groups*\n\n";
         for (let i = 0; i < activeGroups.length; i++) {
             const group = activeGroups[i];
@@ -1442,7 +1442,7 @@ async (from, client, conText) => {
     if (subcommand === 'list') {
         const allGroups = await getAllAntiStatusMentionGroups();
         if (allGroups.length === 0) return reply("📋 No groups have anti-status-mention enabled.");
-        
+
         let listMessage = "*📋 Active Anti-Status-Mention Groups*\n\n";
         for (let i = 0; i < allGroups.length; i++) {
             const group = allGroups[i];
@@ -1537,7 +1537,7 @@ async (from, client, conText) => {
     if (subcommand === 'list') {
         const allGroups = await getAllAntiLinkGroups();
         if (allGroups.length === 0) return reply("📋 No groups have anti-link enabled.");
-        
+
         let listMessage = "*📋 Active Anti-Link Groups*\n\n";
         for (let i = 0; i < allGroups.length; i++) {
             const group = allGroups[i];
@@ -1840,7 +1840,7 @@ keith({
   }
 });
 //========================================================================================================================
-      
+
 //========================================================================================================================
 
 //========================================================================================================================
@@ -2089,7 +2089,7 @@ async (from, client, conText) => {
   }
 });
 //========================================================================================================================
-      
+
 //========================================================================================================================
 keith({
   pattern: "mode",
@@ -2510,7 +2510,7 @@ async (from, client, conText) => {
 });
 //========================================================================================================================
 
-    
+
 keith({
   pattern: "autolikestatus",
   aliases: ["likestatus", "autolike"],
@@ -2591,7 +2591,7 @@ async (from, client, conText) => {
 
   if (!subcommand) {
     const status = settings.status === 'on' ? '✅ ON' : '❌ OFF';
-    const currentBotName = botSettings.botname || 'SILVA-MD';
+    const currentBotName = botSettings.botname || 'Keith-MD';
     const currentTimezone = botSettings.timezone || 'Africa/Nairobi';
 
     return reply(
@@ -2616,20 +2616,20 @@ async (from, client, conText) => {
         return reply(`⚠️ Auto-bio is already ${newStatus === 'on' ? 'enabled' : 'disabled'}.`);
       }
       await updateAutoBioSettings({ status: newStatus });
-      
+
       // Restart auto-bio if enabled
       if (newStatus === 'on') {
         const { startAutoBio } = require('../index');
         startAutoBio();
       }
-      
+
       return reply(`✅ Auto-bio has been ${newStatus === 'on' ? 'enabled' : 'disabled'}.`);
     }
 
     case 'set': {
       if (!message) return reply("❌ Provide a bio message.");
       if (message.length > 100) return reply("❌ Bio message too long (max 100 characters).");
-      
+
       await updateAutoBioSettings({ message });
       return reply(`✅ Bio message updated to:\n"${message}"`);
     }

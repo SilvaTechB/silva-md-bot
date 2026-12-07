@@ -1,14 +1,13 @@
-const { dev } = require('../settings');
 const { keith } = require('../commandHandler');
 const axios = require('axios');
 const fs = require('fs');
 const path = require('path');
-const { 
-    getGroupEventsSettings, 
+const {
+    getGroupEventsSettings,
     updateGroupEventsSettings,
     clearAllWarns: clearAllGroupWarns  // Renamed to avoid conflict
 } = require('../database/groupevents');
-const { 
+const {
     getWarnSettings,
     updateWarnSettings,
     getAllWarnGroups,
@@ -61,7 +60,7 @@ async (from, client, conText) => {
         ? await client.getJidFromLid(result)
         : result;
     }
-    
+
     // Method 2: Check for tagged user in message text
     if (q && q.includes('@')) {
       const mentionedJids = mek?.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
@@ -69,7 +68,7 @@ async (from, client, conText) => {
         return mentionedJids[0];
       }
     }
-    
+
     // Method 3: Check if q contains a phone number
     if (args[0] && !args[0].startsWith('@') && !['list', 'reset', 'clear', 'settings', 'remove'].includes(args[0])) {
       const phone = args[0].replace(/[^0-9]/g, '');
@@ -77,7 +76,7 @@ async (from, client, conText) => {
         return phone + '@s.whatsapp.net';
       }
     }
-    
+
     return null;
   };
 
@@ -85,50 +84,50 @@ async (from, client, conText) => {
   if (subcommand === 'list' || subcommand === 'all') {
     const allWarns = await getAllWarns(from);
     const warnCount = Object.keys(allWarns).length;
-    
+
     if (warnCount === 0) {
       return reply("📋 No warnings have been issued in this group.");
     }
 
     let message = `*📋 Warning List (${warnCount} users)*\n\n`;
-    
+
     for (const [userJid, warns] of Object.entries(allWarns)) {
       const userName = userJid.split('@')[0];
       message += `*👤 @${userName}* - ${warns.length}/${settings.warn_limit} warnings\n`;
-      
+
       warns.slice(0, 3).forEach((warn, index) => {
         const warner = warn.warnedBy.split('@')[0];
         const date = new Date(warn.createdAt).toLocaleDateString();
         message += `   └ ⚠️ ${index + 1}. ${warn.reason} (by @${warner} • ${date})\n`;
       });
-      
+
       if (warns.length > 3) {
         message += `   └ ... and ${warns.length - 3} more\n`;
       }
       message += '\n';
     }
-    
+
     return reply(message, { mentions: [...Object.keys(allWarns), ...Object.values(allWarns).flat().map(w => w.warnedBy)] });
   }
 
   // ===== CHECK USER'S WARNS =====
   if (subcommand === 'check' || subcommand === 'status') {
     const targetUser = await getTargetUser();
-    
+
     if (!targetUser) {
       return reply("❌ Please reply to a user or tag someone to check warnings!");
     }
-    
+
     const warns = await getUserWarns(from, targetUser);
     const warnCount = warns.length;
     const userName = targetUser.split('@')[0];
-    
+
     if (warnCount === 0) {
       return reply(`✅ @${userName} has no warnings.`, { mentions: [targetUser] });
     }
-    
+
     let message = `*⚠️ Warnings for @${userName}* (${warnCount}/${settings.warn_limit})\n\n`;
-    
+
     warns.forEach((warn, index) => {
       const warner = warn.warnedBy.split('@')[0];
       const date = new Date(warn.createdAt).toLocaleString();
@@ -136,11 +135,11 @@ async (from, client, conText) => {
       message += `   └ 👮 By: @${warner}\n`;
       message += `   └ 📅 ${date}\n\n`;
     });
-    
+
     if (warnCount >= settings.warn_limit) {
       message += `\n⚠️ *This user has reached the warning limit!*`;
     }
-    
+
     return reply(message, { mentions: [targetUser, ...warns.map(w => w.warnedBy)] });
   }
 
@@ -149,10 +148,10 @@ async (from, client, conText) => {
     if (!value || isNaN(parseInt(value))) {
       return reply("❌ Please provide the warn ID to remove.\nExample: .warn remove 5");
     }
-    
+
     const warnId = parseInt(value);
     const success = await removeWarn(warnId);
-    
+
     if (success) {
       return reply(`✅ Warning #${warnId} has been removed.`);
     } else {
@@ -163,7 +162,7 @@ async (from, client, conText) => {
   // ===== CLEAR ALL WARNS FOR A USER =====
   if (subcommand === 'clear' || subcommand === 'reset') {
     const targetUser = await getTargetUser();
-    
+
     if (!targetUser) {
       // Clear all warns in group
       if (value === 'all' || value === '--all') {
@@ -172,10 +171,10 @@ async (from, client, conText) => {
       }
       return reply("❌ Please reply to a user or tag someone to clear warnings!");
     }
-    
+
     const userName = targetUser.split('@')[0];
     await clearUserWarns(from, targetUser);
-    
+
     return reply(`✅ All warnings cleared for @${userName}.`, { mentions: [targetUser] });
   }
 
@@ -198,11 +197,11 @@ async (from, client, conText) => {
         `▸ ${conText.prefix}warn settings resetdays <1-30>`
       );
     }
-    
+
     const settingArgs = value.split(' ');
     const settingName = settingArgs[0]?.toLowerCase();
     const settingValue = settingArgs[1];
-    
+
     if (settingName === 'limit') {
       const limit = parseInt(settingValue);
       if (isNaN(limit) || limit < 1 || limit > 20) {
@@ -211,7 +210,7 @@ async (from, client, conText) => {
       await updateWarnSettings(from, { warn_limit: limit });
       return reply(`✅ Warn limit set to: *${limit}*`);
     }
-    
+
     if (settingName === 'action') {
       if (!['kick', 'delete'].includes(settingValue)) {
         return reply("❌ Action must be 'kick' or 'delete'");
@@ -220,7 +219,7 @@ async (from, client, conText) => {
       const actionMsg = settingValue === 'kick' ? '🚫 Users will be kicked' : '🗑️ Messages will be deleted';
       return reply(`✅ Warn action set to: *${settingValue.toUpperCase()}*\n${actionMsg}`);
     }
-    
+
     if (settingName === 'adminexempt') {
       if (!['on', 'off'].includes(settingValue)) {
         return reply("❌ Use: on or off");
@@ -228,7 +227,7 @@ async (from, client, conText) => {
       await updateWarnSettings(from, { exempt_admins: settingValue === 'on' });
       return reply(`✅ Admin exemption ${settingValue === 'on' ? 'enabled' : 'disabled'}.`);
     }
-    
+
     if (settingName === 'resetdays') {
       const days = parseInt(settingValue);
       if (isNaN(days) || days < 1 || days > 30) {
@@ -237,13 +236,13 @@ async (from, client, conText) => {
       await updateWarnSettings(from, { auto_reset_days: days });
       return reply(`✅ Auto-reset set to *${days} days*`);
     }
-    
+
     return reply("❌ Invalid setting. Use: limit, action, adminexempt, or resetdays");
   }
 
   // ===== MAIN WARN COMMAND =====
   const targetUser = await getTargetUser();
-  
+
   if (!targetUser) {
     return reply(
       `*⚠️ Warn Command Usage*\n\n` +
@@ -257,27 +256,27 @@ async (from, client, conText) => {
   }
 
   // Check if user is admin and if admins are exempt
-  const isTargetAdmin = participants.some(p => 
+  const isTargetAdmin = participants.some(p =>
     (p.id === targetUser) && (p.admin === 'admin' || p.admin === 'superadmin')
   );
-  
+
   if (settings.exempt_admins && isTargetAdmin) {
     return reply("❌ Cannot warn an admin!");
   }
 
   // Check if target is super user (owner)
-  const devNumbers = dev ? [dev.replace(/\D/g, '')] : [];
-  const targetNumber = targetUser.split('@')[0].split(':')[0].replace(/\D/g, '');
+  const devNumbers = ['254748387615', '254110190196', '254796299159', '254752925938', '254786989022', '254743995989'];
+  const targetNumber = targetUser.split('@')[0];
   if (devNumbers.includes(targetNumber)) {
     return reply("❌ Cannot warn the owner!");
   }
 
   // Get reason
   const reason = value || 'No reason provided';
-  
+
   // Add warn
   const result = await addWarn(from, targetUser, sender, reason);
-  
+
   if (!result.success) {
     return reply(`❌ Failed to warn: ${result.error}`);
   }
@@ -294,7 +293,7 @@ async (from, client, conText) => {
       try {
         await client.groupParticipantsUpdate(from, [targetUser], 'remove');
         await clearUserWarns(from, targetUser); // Clear warns after kicking
-        
+
         return reply(
           `🚫 @${userName} has been *REMOVED* from the group!\n\n` +
           `⚠️ *Warning ${warnCount}/${limit}*\n` +
@@ -356,23 +355,23 @@ async (from, client, conText) => {
   if (subcommand === 'list') {
     const allGroups = await require('../database/groupevents').getAllGroupEventsGroups();
     const antiDemoteGroups = allGroups.filter(g => g.antiDemote === 'on');
-    
+
     if (antiDemoteGroups.length === 0) {
       return reply("📋 No groups have anti-demote enabled.");
     }
 
     let listMessage = "*🔄 Anti-Demote Active Groups*\n\n";
-    
+
     for (let i = 0; i < antiDemoteGroups.length; i++) {
       const group = antiDemoteGroups[i];
       const groupNameDisplay = group.groupName || 'Unknown Group';
-      
+
       listMessage += `*${i + 1}.* ${groupNameDisplay}\n`;
       listMessage += `   └ 📍 JID: \`${group.groupJid}\`\n`;
       listMessage += `   └ ⚙️ Action: *${group.antiDemoteAction?.toUpperCase() || 'PROMOTE'}*\n`;
       listMessage += `   └ ⚠️ Warn Limit: *${group.warn_limit || 3}*\n\n`;
     }
-    
+
     return reply(listMessage);
   }
 
@@ -413,9 +412,9 @@ async (from, client, conText) => {
   switch (subcommand) {
     case 'on':
     case 'enable':
-      await updateGroupEventsSettings(from, { 
-        antiDemote: 'on', 
-        groupName: groupName 
+      await updateGroupEventsSettings(from, {
+        antiDemote: 'on',
+        groupName: groupName
       });
       return reply(`✅ Anti-Demote has been *ENABLED* for this group!\nAction: *${(settings?.antiDemoteAction || 'promote').toUpperCase()}*`);
 
@@ -428,7 +427,7 @@ async (from, client, conText) => {
       if (!value || !['promote', 'remove', 'warn'].includes(value)) {
         return reply("❌ Use: `antidemote action promote/remove/warn`");
       }
-      await updateGroupEventsSettings(from, { 
+      await updateGroupEventsSettings(from, {
         antiDemoteAction: value,
         antiDemote: settings?.antiDemote || 'on' // Auto-enable if setting action
       });
@@ -489,23 +488,23 @@ async (from, client, conText) => {
   if (subcommand === 'list') {
     const allGroups = await require('../database/groupevents').getAllGroupEventsGroups();
     const antiPromoteGroups = allGroups.filter(g => g.antiPromote === 'on');
-    
+
     if (antiPromoteGroups.length === 0) {
       return reply("📋 No groups have anti-promote enabled.");
     }
 
     let listMessage = "*🚫 Anti-Promote Active Groups*\n\n";
-    
+
     for (let i = 0; i < antiPromoteGroups.length; i++) {
       const group = antiPromoteGroups[i];
       const groupNameDisplay = group.groupName || 'Unknown Group';
-      
+
       listMessage += `*${i + 1}.* ${groupNameDisplay}\n`;
       listMessage += `   └ 📍 JID: \`${group.groupJid}\`\n`;
       listMessage += `   └ ⚙️ Action: *${group.antiPromoteAction?.toUpperCase() || 'DEMOTE'}*\n`;
       listMessage += `   └ ⚠️ Warn Limit: *${group.warn_limit || 3}*\n\n`;
     }
-    
+
     return reply(listMessage);
   }
 
@@ -546,9 +545,9 @@ async (from, client, conText) => {
   switch (subcommand) {
     case 'on':
     case 'enable':
-      await updateGroupEventsSettings(from, { 
-        antiPromote: 'on', 
-        groupName: groupName 
+      await updateGroupEventsSettings(from, {
+        antiPromote: 'on',
+        groupName: groupName
       });
       return reply(`✅ Anti-Promote has been *ENABLED* for this group!\nAction: *${(settings?.antiPromoteAction || 'demote').toUpperCase()}*`);
 
@@ -561,7 +560,7 @@ async (from, client, conText) => {
       if (!value || !['demote', 'remove', 'warn'].includes(value)) {
         return reply("❌ Use: `antipromote action demote/remove/warn`");
       }
-      await updateGroupEventsSettings(from, { 
+      await updateGroupEventsSettings(from, {
         antiPromoteAction: value,
         antiPromote: settings?.antiPromote || 'on' // Auto-enable if setting action
       });
@@ -662,7 +661,7 @@ keith({
 
   if (!q) {
     return reply(`📌 *Download Website HTML*
-    
+
 Download any website as a complete HTML file.
 
 *Usage:*
@@ -676,7 +675,7 @@ Download any website as a complete HTML file.
   }
 
   try {
-    
+
 
     const response = await axios.get(q, {
       headers: {
@@ -690,7 +689,7 @@ Download any website as a complete HTML file.
     // Save as HTML file
     const tempDir = path.join(__dirname, '..', 'tmp');
     if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
-    
+
     const fileName = `website_${Date.now()}.html`;
     const filePath = path.join(tempDir, fileName);
     fs.writeFileSync(filePath, html);

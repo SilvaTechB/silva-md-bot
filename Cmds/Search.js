@@ -240,7 +240,7 @@ keith({
   }
 
   try {
-    const apiKey = process.env.OPENWEATHER_API_KEY; // configure via environment
+    const apiKey = "1ad47ec6172f19dfaf89eb3307f74785"; // your OpenWeatherMap key
     const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(q)}&units=metric&appid=${apiKey}`;
     const { data } = await axios.get(url, { timeout: 15000 });
 

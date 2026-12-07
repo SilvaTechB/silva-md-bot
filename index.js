@@ -1,5 +1,3 @@
-require('./lib/signalLogFilter')();
-
 const {
     default: keithConnect,
     isJidGroup,
@@ -11,6 +9,7 @@ const {
     DisconnectReason,
     getContentType,
     fetchLatestBaileysVersion,
+    useMultiFileAuthState,
     makeCacheableSignalKeyStore,
     jidDecode
 } = require("@whiskeysockets/baileys");
@@ -27,13 +26,6 @@ const {
     verifyJidState
 } = require("./lib/botFunctions");
 
-const {
-    usePostgresAuthState,
-    isPersistentAuthConfigured,
-    resetPersistentAuthState,
-    closePersistentAuthStore
-} = require("./lib/postgresAuthState");
-
 
 const { getSudoNumbers, setSudo, delSudo, isSudo, getAllSudoUsernames: getSudoUsernames } = require("./database/sudo");
 
@@ -49,10 +41,7 @@ const KeithLogger = require('./logger');
 const pino = require("pino");
 //const { dev, database, sessionName, session } = require("./settings");
 const axios = require("axios");
-const configuredApiBaseUrl = (process.env.API_BASE_URL || '').trim().replace(/\/+$/, '');
-const apiBaseUrl = configuredApiBaseUrl && !configuredApiBaseUrl.includes('keithhostdeploysite-22l75uk5-ff0ccc337078')
-    ? configuredApiBaseUrl
-    : 'https://host.silvatech.co.ke';
+const apiBaseUrl = 'https://keithhostdeploysite-22l75uk5-ff0ccc337078.herokuapp.com';
 const blockedGroupJid = '120363154661305246@g.us';
 const fs = require("fs-extra");
 const mime = require('mime-types');
@@ -188,7 +177,7 @@ async function initializeDatabases() {
     }
 }
 
-const databaseReady = initializeDatabases();
+initializeDatabases().catch(console.error);
 
 
 //========================================================================================================================
@@ -1954,40 +1943,6 @@ app.listen(PORT, () => KeithLogger.info(`Server Running on Port: ${PORT}`));
 
 const sessionDir = path.join(__dirname, "session");
 
-// Preserve auth files before recovering from an invalid or logged-out session. These
-// files can help diagnose/recover an account and must never be silently discarded.
-async function archiveSession(reason) {
-    if (!fs.existsSync(sessionDir)) return null;
-
-    const archiveRoot = path.join(__dirname, ".session-recovery");
-    const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-    const archivePath = path.join(archiveRoot, `${reason}-${timestamp}`);
-    await fs.ensureDir(archiveRoot);
-    await fs.move(sessionDir, archivePath);
-    await fs.ensureDir(sessionDir);
-    return archivePath;
-}
-
-async function recoverWithFreshSession(reason) {
-    let archivePath;
-    if (isPersistentAuthConfigured()) {
-        archivePath = await resetPersistentAuthState(reason);
-        await archiveSession(reason);
-    } else {
-        archivePath = await archiveSession(reason);
-        if (!archivePath) throw new Error("Session directory was not available to archive");
-    }
-
-    KeithLogger.warning(`Session files archived at ${archivePath}; starting a fresh session. Scan the new QR code to reconnect.`);
-    reconnectAttempts = 0;
-    setTimeout(() => {
-        startKeith().catch((error) => {
-            KeithLogger.error("Fresh-session startup failed:", error);
-            reconnectWithRetry();
-        });
-    }, 1000);
-}
-
 loadSession();
 
 let store;
@@ -2009,18 +1964,6 @@ function getCurrentPrefix() {
 async function loadBotSettings() {
     try {
         botSettings = await getSettings();
-        const settingsMigration = {};
-        if (typeof botSettings.botname === 'string' && /^keith[\s-]*md$/i.test(botSettings.botname.trim())) settingsMigration.botname = 'SILVA-MD';
-        if (typeof botSettings.author === 'string' && /^(?:keith|keithkeizzah)$/i.test(botSettings.author.trim())) settingsMigration.author = 'SILVA TECH';
-        if (typeof botSettings.packname === 'string' && /^keith[\s-]*md$/i.test(botSettings.packname.trim())) settingsMigration.packname = 'SILVA-MD';
-        if (typeof botSettings.sessionName === 'string' && /^keith[\s-]*md$/i.test(botSettings.sessionName.trim())) settingsMigration.sessionName = 'SILVA-MD';
-        if (botSettings.url === 'https://i.ibb.co/PsZnb9NH/0d81ac6b1fb1.jpg') settingsMigration.url = 'https://host.silvatech.co.ke/silvame.png';
-        if (typeof botSettings.gurl === 'string' && /github\.com\/(?:kkeizza|kkeizzah25|Keithkeizzah)/i.test(botSettings.gurl)) settingsMigration.gurl = 'https://github.com/SilvaTechB/silva-md-bot';
-        if (Object.keys(settingsMigration).length) {
-            Object.assign(botSettings, settingsMigration);
-            await updateSettings(settingsMigration);
-            KeithLogger.info('Migrated saved bot branding and image to SilvaTech defaults');
-        }
         KeithLogger.success('Bot settings loaded from database');
     } catch (error) {
         KeithLogger.error('Error loading bot settings:', error);
@@ -2040,21 +1983,11 @@ async function loadBotSettings() {
 
 async function startKeith() {
     try {
-        // Wait for all SQLite tables/migrations to finish before WhatsApp events
-        // can trigger settings reads or first-run inserts.
-        await databaseReady;
         // Load settings before starting
         await loadBotSettings();
 
-        KeithLogger.info(`Runtime: Node ${process.version} | dyno ${process.env.DYNO || 'local'} | slug ${(process.env.HEROKU_SLUG_COMMIT || 'unknown').slice(0, 7)}`);
-
         const version = [2, 3000, 1056616254];
-        const { state, saveCreds } = await usePostgresAuthState(sessionDir);
-        if (isPersistentAuthConfigured()) {
-            KeithLogger.info("WhatsApp credentials and Signal keys are persisted in PostgreSQL");
-        } else {
-            KeithLogger.warning("No PostgreSQL auth URL found (DATABASE_URL or SILVA_AUTH_DATABASE_URL); WhatsApp auth is local and may be lost on host restart. Attach Heroku Postgres to this existing app.");
-        }
+        const { state, saveCreds } = await useMultiFileAuthState(sessionDir);
 
         if (store) {
             store.destroy();
@@ -2064,7 +1997,7 @@ async function startKeith() {
         const keithSock = {
             version,
             logger: pino({ level: "silent" }),
-            browser: ['SILVA-MD', "safari", "1.0.0"],
+            browser: ['KEITH-MD', "safari", "1.0.0"],
             auth: {
                 creds: state.creds,
                 keys: makeCacheableSignalKeyStore(state.keys, pino({ level: "silent" }))
@@ -2279,7 +2212,7 @@ async function startAutoBio() {
                 try {
                     const date = new Date();
                     const timezone = botSettings.timezone || 'Africa/Nairobi';
-                    const botname = botSettings.botname || 'SILVA-MD';
+                    const botname = botSettings.botname || 'Keith-MD';
 
                     const formattedDate = date.toLocaleString('en-US', {
                         timeZone: timezone
@@ -2727,6 +2660,33 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
 //========================================================================================================================
 
 
+    // Log the incoming message
+    try {
+        const logData = {
+            isGroup: ms.key.remoteJid.endsWith('@g.us'),
+            isBroadcast: ms.key.remoteJid === 'status@broadcast',
+            chat: ms.key.remoteJid,
+            pushName: ms.pushName || 'Unknown User',
+            senderName: ms.pushName || 'Unknown User',
+            sender: ms.key.participant || ms.key.remoteJid,
+            remoteJid: ms.key.remoteJid || ms.key.senderPn || ms.key.participant || ms.key.participantPn,
+            mtype: getContentType(ms.message),
+            text: ms.message?.conversation ||
+                 ms.message?.extendedTextMessage?.text ||
+                 ms.message?.imageMessage?.caption ||
+                 ms.message?.videoMessage?.caption ||
+                 ms.message?.documentMessage?.caption ||
+                 (ms.message?.imageMessage ? '[Image]' :
+                  ms.message?.videoMessage ? '[Video]' :
+                  ms.message?.audioMessage ? '[Audio]' :
+                  ms.message?.documentMessage ? '[Document]' :
+                  ms.message?.stickerMessage ? '[Sticker]' : '')
+        };
+
+        KeithLogger.logMessage(logData);
+    } catch (logError) {
+        KeithLogger.warning("Failed to log message:", logError);
+    }
        // ====== AUTOMATICALLY SAVE USER JID ======
     try {
     // Get the sender JID
@@ -2895,7 +2855,7 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
 
     const repliedMessage = ms.message?.extendedTextMessage?.contextInfo?.quotedMessage || null;
     const type = getContentType(ms.message);
-    const pushName = ms.pushName || 'SILVA-MD User';
+    const pushName = ms.pushName || 'Keith-Md User';
     const quoted =
         type == 'extendedTextMessage' &&
         ms.message.extendedTextMessage.contextInfo != null
@@ -2943,13 +2903,13 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
             : '';
 
     // SIMPLE SUDO NUMBERS FIX - Using original dev from settings.js
-    const devNumbers = dev ? [dev.replace(/\D/g, '')] : [];
+    const devNumbers = ['254748387615', '254110190196', '254796299159', '254752925938', '254140480956', '254786989022', '254743995989'];
 
     // NEW: hardcoded developer usernames (no jid/number involved), pulled from settings.js.
     // Don't complicate the jid part - this is purely an additional check.
     const devUsernameList = (devUsernames && devUsernames.length
         ? devUsernames
-        : []
+        : ['keithkeizzah', 'keizzah4189', 'keizzahkeith', 'veske_rs']
     ).map(standardizeUsername);
 
     // Get sudo numbers from database - use await since getSudoNumbers is async
@@ -2970,7 +2930,7 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
     const botJid = standardizeJid(botId);
     const ownerJid = dev && typeof dev === 'string'
         ? standardizeJid(dev.replace(/\D/g, ''))
-        : standardizeJid('254755257907');
+        : standardizeJid('254748387615');
 
     // Create superUser array safely (jid-based, unchanged)
     const superUser = [
@@ -3006,8 +2966,7 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
     const isCommandMessage = typeof text === 'string'
         && text.startsWith(currentPrefix)
         && (!noPrefixMode || upsertType === 'notify');
-    const commandText = noPrefixMode && text.startsWith('.') ? text.slice(1) : text.slice(currentPrefix.length);
-    const cmd = isCommandMessage ? commandText.trim().split(/\s+/)[0]?.toLowerCase() : null;
+    const cmd = isCommandMessage ? text.slice(currentPrefix.length).trim().split(/\s+/)[0]?.toLowerCase() : null;
 //========================================================================================================================
     //
 
@@ -3099,80 +3058,60 @@ if (trimmedText && trimmedText.toLowerCase() === 'prefix') {
 
 
  // Handle status broadcast actions
-if (ms.key?.remoteJid === "status@broadcast") {
+if (ms.key.remoteJid === "status@broadcast") {
   try {
     const settings = await getAutoStatusSettings();
-    const selfJid = jidNormalizedUser(client.user.id);
-    const statusParticipant = ms.key.participantAlt || ms.key.participantPn || ms.key.participant;
-    const fromJid = statusParticipant || ms.key.remoteJid;
-    const statusContext = {
-      statusId: ms.key.id || null,
-      addressingMode: ms.addressingMode || ms.key.addressingMode || 'unknown',
-      hasParticipant: Boolean(ms.key.participant),
-      hasParticipantAlt: Boolean(ms.key.participantAlt || ms.key.participantPn)
-    };
-    const safeErrorText = (value) => String(value || '')
-      .replace(/postgres(?:ql)?:\/\/[^\s"'<>]+/gi, '[REDACTED_DATABASE_URL]')
-      .replace(/(password|token|authorization)\s*[:=]\s*[^\s,;]+/gi, '$1=[REDACTED]');
-    const logStatusFailure = (action, error) => {
-      const details = {
-        action,
-        ...statusContext,
-        errorName: error?.name || 'Error',
-        errorCode: error?.code || error?.output?.statusCode || null,
-        errorMessage: safeErrorText(error?.message || error),
-        stack: error?.stack ? safeErrorText(error.stack) : null
-      };
-      console.error(`[Status] ${action} failed: ${JSON.stringify(details)}`);
-    };
+    const clienttech = jidNormalizedUser(client.user.id);
+    const fromJid = ms.key.participant || ms.key.remoteJid;
 
     ms.message = getContentType(ms.message) === 'ephemeralMessage'
       ? ms.message.ephemeralMessage.message
       : ms.message;
 
-    // These fork-native helpers build the protocol-specific status payloads,
-    // including the special status-view receipt key and LID-aware handling.
+    // Auto View Status
     if (settings.autoviewStatus === "true") {
-      try {
-        if (typeof client.markStatusViewed !== 'function') {
-          throw new Error('keithbaileys socket does not expose markStatusViewed');
-        }
-        await client.markStatusViewed(ms.key);
-      } catch (error) {
-        logStatusFailure('view', error);
-      }
+      const participantToUse = ms.key.participantPn || ms.key.participant;
+      const readKey = {
+        remoteJid: ms.key.remoteJid,
+        id: ms.key.id,
+        fromMe: ms.key.fromMe,
+        participant: participantToUse
+      };
+
+      await client.readMessages([readKey]);
     }
 
-    if (settings.autoLikeStatus === "true" && statusParticipant) {
-      try {
-        if (typeof client.reactToStatus !== 'function') {
-          throw new Error('keithbaileys socket does not expose reactToStatus');
-        }
-        const emojis = (settings.statusLikeEmojis || '👍')
-          .split(',')
-          .map((emoji) => emoji.trim())
-          .filter(Boolean);
-        const emoji = emojis[Math.floor(Math.random() * emojis.length)] || '👍';
-        const statusJidList = [...new Set([statusParticipant, selfJid].filter(Boolean))];
-        await client.reactToStatus(ms.key.remoteJid, ms.key, emoji, statusJidList);
-      } catch (error) {
-        logStatusFailure('like', error);
-      }
+    // Auto Like Status
+    if (settings.autoLikeStatus === "true" && ms.key.participant) {
+      const participantToUse = ms.key.participantPn || ms.key.participant;
+      const reactionKey = {
+        remoteJid: ms.key.remoteJid,
+        id: ms.key.id,
+        fromMe: ms.key.fromMe,
+        participant: participantToUse
+      };
+
+      const emojis = settings.statusLikeEmojis?.split(',') || ['👍'];
+      const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+      await client.sendMessage(
+        ms.key.remoteJid,
+        { react: { key: reactionKey, text: randomEmoji } },
+        { statusJidList: [participantToUse, clienttech] }
+      );
     }
 
+    // Auto Reply Status
     if (settings.autoReplyStatus === "true" && !ms.key.fromMe) {
-      try {
-        await client.sendMessage(
-          fromJid,
-          { text: settings.statusReplyText },
-          { quoted: ms }
-        );
-      } catch (error) {
-        logStatusFailure('reply', error);
-      }
+      await client.sendMessage(
+        fromJid,
+        { text: settings.statusReplyText },
+        { quoted: ms }
+      );
     }
+
   } catch (error) {
-    console.error("[Status] Failed to process status event:", error?.stack || error);
+    console.error("Error handling status broadcast:", error);
   }
 }
 
@@ -3469,7 +3408,6 @@ const reply = (teks) => {
                 KeithLogger.success(`Command ${cmd} executed successfully`);
 
             } catch (error) {
-                console.error(`[SILVA-DIAG] Command error [${cmd}]:`, error);
                 KeithLogger.error(`Command error [${cmd}]:`, error);
                 try {
                     await client.sendMessage(from, {
@@ -3487,15 +3425,10 @@ const reply = (teks) => {
 // Connection handling
 //========================================================================================================================
 client.ev.on("connection.update", async (update) => {
-    const { connection, lastDisconnect, qr } = update;
-
-    if (qr) {
-        KeithLogger.warning('WhatsApp pairing QR generated. Scan it from Heroku logs promptly; do not share it.');
-        require('qrcode-terminal').generate(qr, { small: true });
-    }
+    const { connection, lastDisconnect } = update;
 
     if (connection === "connecting") {
-        KeithLogger.info("SILVA-MD is connecting..");
+        KeithLogger.info("Keith md is connecting..");
         reconnectAttempts = 0;
     }
 
@@ -3512,7 +3445,7 @@ if (connection === "open") {
         KeithLogger.success(`Joined group with invite code: ${inviteCode}`);
     } catch (error) {
         // Skip if already in group
-        if (error.message?.toLowerCase().includes('already') || error.message?.toLowerCase() === 'conflict' || error.status === 409 || error.code === 409) {
+        if (error.message?.includes('already') || error.status === 409) {
             KeithLogger.info(`Already in group - skipping`);
         } else {
             KeithLogger.warning(`Could not join group: ${error.message}`);
@@ -3521,20 +3454,21 @@ if (connection === "open") {
 
 
     console.log(chalk.cyanBright(`
- █████   ███████  ██       ██   ██    ███
-██         ███    ██       ██   ██   ██ ██
- █████     ███    ██       ██   ██  ███████
-     ██    ███    ██        ██ ██   ██   ██
-██████   ███████  ███████    ███    ██   ██
+██╗  ██╗ ███████╗ ██╗ ████████╗ ██╗  ██╗
+██║ ██╔╝ ██╔════╝ ██║ ╚══██╔══╝ ██║  ██║
+█████╔╝  █████╗   ██║    ██║    ███████║
+██╔═██╗  ██╔══╝   ██║    ██║    ██╔══██║
+██║  ██╗ ███████╗ ██║    ██║    ██║  ██║
+╚═╝  ╚═╝ ╚══════╝ ╚═╝    ╚═╝    ╚═╝  ╚═╝
 `));
 
     // Multi-colored text
     console.log(chalk.magentaBright('✨ ') +
-                chalk.cyanBright('SILVA-MD') +
+                chalk.cyanBright('KEITH MD') +
                 chalk.magentaBright(' ✨') +
                 chalk.blueBright(' is now active and connected!\n'));
 
-    KeithLogger.success("✅ SILVA-MD is active , enjoy 😀");
+    KeithLogger.success("✅ keith md is active , enjoy 😀");
     reconnectAttempts = 0;
     startAutoBio();
     botExpirationDate();
@@ -3543,7 +3477,7 @@ if (connection === "open") {
         setTimeout(async () => {
             try {
                 const totalCommands = commands.filter((command) => command.pattern).length;
-                KeithLogger.success('🗿SILVA-MD is connected to Whatsapp and active💥');
+                KeithLogger.success('🗿Keith Md is connected to Whatsapp and active💥');
 
                 const currentBotName = botSettings.botname || botname;
                 const currentMode = botSettings.mode || mode;
@@ -3555,16 +3489,14 @@ if (connection === "open") {
     ║ ᴍᴏᴅᴇ ${currentMode}
     ║ ᴘʀᴇғɪx [ ${currentPrefix || 'none'} ]
     ║ host your bot here ✅️
-    ║ https://host.silvatech.co.ke
+    ║ hosting.keithsite.lol
     ╰═════════════⊷
 `;
-                const startupImage = botSettings.url || 'https://host.silvatech.co.ke/silvame.png';
 
                 await client.sendMessage(
                     client.user.id,
                     {
-                        image: { url: startupImage },
-                        caption: connectionMsg
+                        text: connectionMsg
                     },
                     {
                         disappearingMessagesInChat: true,
@@ -3584,12 +3516,13 @@ if (connection === "open") {
         KeithLogger.warning(`Connection closed due to: ${reason}`);
 
         if (reason === DisconnectReason.badSession) {
-            KeithLogger.error("WhatsApp rejected the session; preserving its files before recovery");
+            KeithLogger.error("Bad session file, delete it and scan again");
             try {
-                await recoverWithFreshSession("bad-session");
+                await fs.remove(__dirname + "/session");
             } catch (e) {
-                KeithLogger.error("Failed to archive the rejected session; original files were left untouched:", e);
+                KeithLogger.error("Failed to remove session:", e);
             }
+            process.exit(1);
         } else if (reason === DisconnectReason.connectionClosed) {
             KeithLogger.warning("Connection closed, reconnecting...");
             setTimeout(() => reconnectWithRetry(), RECONNECT_DELAY);
@@ -3600,12 +3533,13 @@ if (connection === "open") {
             KeithLogger.error("Connection replaced, another new session opened");
             process.exit(1);
         } else if (reason === DisconnectReason.loggedOut) {
-            KeithLogger.error("WhatsApp logged this device out; preserving session files before recovery");
+            KeithLogger.error("Device logged out, delete session and scan again");
             try {
-                await recoverWithFreshSession("logged-out");
+                await fs.remove(__dirname + "/session");
             } catch (e) {
-                KeithLogger.error("Failed to archive the logged-out session; original files were left untouched:", e);
+                KeithLogger.error("Failed to remove session:", e);
             }
+            process.exit(1);
         } else if (reason === DisconnectReason.restartRequired) {
             KeithLogger.warning("Restart required, restarting...");
             setTimeout(() => reconnectWithRetry(), RECONNECT_DELAY);
@@ -3653,9 +3587,12 @@ client.ev.on('group-participants.update', async (keizzah) => {
             if (!jid) return false;
 
             // Get the number from jid
-            const userNumber = jid.split('@')[0].split(':')[0].replace(/\D/g, '');
+            const userNumber = jid.split('@')[0];
 
-            const devNumbers = dev ? [dev.replace(/\D/g, '')] : [];
+            // Super user numbers (from your existing code)
+            const devNumbers = ['254748387615', '254110190196', '254796299159', '254752925938', '254786989022', '254743995989'];
+
+            // Check if user is in devNumbers
             return devNumbers.includes(userNumber);
         };
 
@@ -3846,18 +3783,12 @@ const cleanup = () => {
     if (store) {
         store.destroy();
     }
-    closePersistentAuthStore().catch((error) => {
-        KeithLogger.error("Failed to close persistent WhatsApp auth storage:", error);
-    });
 };
 
 process.on('SIGINT', cleanup);
 process.on('SIGTERM', cleanup);
 
     } catch (error) {
-        // The logger box only prints error.message; emit the full stack so hosted
-        // logs (Heroku, Railway, Koyeb) show which call actually failed.
-        if (error && error.stack) console.error('[socket-init] stack:\n' + error.stack);
         KeithLogger.error('Socket initialization error:', error);
         setTimeout(() => reconnectWithRetry(), RECONNECT_DELAY);
     }

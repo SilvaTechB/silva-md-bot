@@ -93,7 +93,7 @@ keith({
         { type: 'suggest', suggestion: ['Show top scorers', 'View fixtures', 'Another league'] }
       ], {
         title: '📊 League Standings',
-        footer: '⚡ Data provided by SILVA-MD Bot'
+        footer: '⚡ Data provided by Keith-MD Bot'
       });
 
     } catch (err) {
@@ -197,7 +197,7 @@ keith({
         { type: 'suggest', suggestion: ['Show standings', 'View fixtures', 'Another league'] }
       ], {
         title: '⚽ Top Scorers',
-        footer: '⚡ Data provided by SILVA-MD Bot'
+        footer: '⚡ Data provided by Keith-MD Bot'
       });
 
     } catch (err) {
@@ -300,7 +300,7 @@ keith({
         { type: 'suggest', suggestion: ['Show standings', 'Show top scorers', 'Another league'] }
       ], {
         title: '📅 Upcoming Matches',
-        footer: '⚡ Data provided by SILVA-MD Bot'
+        footer: '⚡ Data provided by Keith-MD Bot'
       });
 
     } catch (err) {
@@ -350,7 +350,7 @@ keith({
     if (!isReply || chatId !== from) return;
 
     const choice = responseText.trim();
-    
+
     const optionMap = {
       "1": { name: "Live", emoji: "🔴" },
       "2": { name: "Finished", emoji: "✅" },
@@ -381,10 +381,10 @@ keith({
       }
 
       const games = Object.values(data.result.games);
-      
+
       // Get user's timezone from context or default
       const userTimeZone = timezone || "Africa/Nairobi";
-      
+
       // Get current time in user's timezone
       const now = new Date();
       const currentUserTimeStr = now.toLocaleTimeString("en-US", {
@@ -393,19 +393,19 @@ keith({
         hour: "2-digit",
         minute: "2-digit"
       });
-      
+
       // Filter matches based on status
       let filteredGames = [];
 
       games.forEach(game => {
         const matchStatus = game.R?.st || ""; // Get status from R.st
-        
+
         // Convert match time to user's timezone
         const userMatchTime = convertToUserTime(game.tm, game.dt, userTimeZone);
-        
+
         // Categorize based on status (following HTML logic)
         let category = "";
-        
+
         if (matchStatus === '1T' || matchStatus === '2T' || matchStatus === 'HT') {
           category = "live";
         } else if (matchStatus === 'FT' || matchStatus === 'Pen') {
@@ -413,7 +413,7 @@ keith({
         } else if (matchStatus === '' || matchStatus === 'Pst' || matchStatus === 'Canc') {
           category = "upcoming";
         }
-        
+
         if (category && (
           (choice === "1" && category === "live") ||
           (choice === "2" && category === "finished") ||
@@ -437,14 +437,14 @@ keith({
 
       // Group by date
       const matchesByDate = {};
-      
+
       filteredGames.forEach(game => {
         const date = game.userMatchDate || game.dt || "Today";
-        
+
         if (!matchesByDate[date]) {
           matchesByDate[date] = [];
         }
-        
+
         matchesByDate[date].push(game);
       });
 
@@ -452,24 +452,24 @@ keith({
       let output = `⚽ *${selected.name} Matches* ${selected.emoji}\n`;
       output += `🌍 Timezone: ${userTimeZone}\n`;
       output += `🕐 Current Time: ${currentUserTimeStr}\n\n`;
-      
+
       let totalMatches = 0;
-      
+
       Object.entries(matchesByDate).forEach(([date, dateGames]) => {
         output += `📅 *${date}*\n`;
         output += "─".repeat(30) + "\n";
-        
+
         dateGames.forEach(game => {
           const status = getMatchDisplay(game);
           const score = getScoreDisplay(game);
-          
+
           output += `${status} *${game.p1} vs ${game.p2}*\n`;
           output += `   ${score}\n`;
-          
+
           // Show converted user time
           if (game.userMatchTime) {
             output += `   🕒 ${game.userMatchTime}`;
-            
+
             // Add match status info
             const statusText = getMatchStatusText(game.R?.st);
             if (statusText) {
@@ -478,7 +478,7 @@ keith({
           } else if (game.tm) {
             output += `   🕒 ${game.tm}`;
           }
-          
+
           output += "\n\n";
           totalMatches++;
         });
@@ -501,15 +501,15 @@ keith({
 // Helper functions
 function convertToUserTime(timeStr, dateStr, userTimeZone) {
   if (!timeStr || !dateStr) return null;
-  
+
   try {
     // Parse the API date and time (assume it's in UTC)
     const [year, month, day] = dateStr.split('-').map(Number);
     const [hours, minutes] = timeStr.split(':').map(Number);
-    
+
     // Create UTC date
     const utcDate = new Date(Date.UTC(year, month - 1, day, hours, minutes));
-    
+
     // Convert to user's timezone
     const userDateStr = utcDate.toLocaleDateString("en-US", {
       timeZone: userTimeZone,
@@ -517,18 +517,18 @@ function convertToUserTime(timeStr, dateStr, userTimeZone) {
       month: "2-digit",
       day: "2-digit"
     });
-    
+
     const userTimeStr = utcDate.toLocaleTimeString("en-US", {
       timeZone: userTimeZone,
       hour12: false,
       hour: "2-digit",
       minute: "2-digit"
     });
-    
+
     // Format date back to YYYY-MM-DD format
     const [userMonth, userDay, userYear] = userDateStr.split('/');
     const formattedDate = `${userYear}-${userMonth.padStart(2, '0')}-${userDay.padStart(2, '0')}`;
-    
+
     return {
       date: formattedDate,
       time: userTimeStr
@@ -541,11 +541,11 @@ function convertToUserTime(timeStr, dateStr, userTimeZone) {
 
 function getMatchDisplay(game) {
   const status = game.R?.st || "";
-  
+
   if (status === 'HT') return "⏸️";
   if (status === 'FT' || status === 'Pen') return "✅";
   if (status === '1T' || status === '2T') return "🔴";
-  
+
   return game.category === "upcoming" ? "⏰" : "⚽";
 }
 
@@ -560,7 +560,7 @@ function getMatchStatusText(status) {
     'Canc': 'Cancelled',
     'Pen': 'Penalties'
   };
-  
+
   return statusMap[status] || status;
 }
 
@@ -585,7 +585,7 @@ function formatDate(ts) {
 }
 
 
-      
+
 //========================================================================================================================
 
 keith({

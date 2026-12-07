@@ -1,11 +1,10 @@
 {
-  "name": "silva-md",
-  "description": "SILVA MD is a Node.js WhatsApp bot that automates chats, status updates, media downloads and group moderation.",
+  "name": "keith-md",
+  "description": "This is a simple whatsapp bot built with nodejs to make your WhatsApp enjoyable",
   "keywords": [
-    "silva-md",
     "bot",
     "whatsapp",
-    "silva-tech",
+    "keith",
     "whatsapp-stickers",
     "anime",
     "whatsapp-bot",
@@ -17,88 +16,71 @@
   ],
   "website": "https://host.silvatech.co.ke",
   "repository": "https://github.com/SilvaTechB/silva-md-bot",
-  "logo": "https://host.silvatech.co.ke/silvame.png",
+  "logo": "https://i.ibb.co/PsZnb9NH/0d81ac6b1fb1.jpg",
   "success_url": "/",
   "env": {
     "OWNER_NUMBER": {
-      "description": "Bot owner phone number without + or spaces.",
-      "required": false,
-      "value": "254755257907"
+      "description": "Bot owner phone number without + or spaces. Example: 254748387615, 254796299159",
+      "required": false
+    },
+    "SESSION": {
+      "description": "Your WhatsApp session ID",
+      "required": true
     },
     "AUTOVIEW_STATUS": {
       "description": "Auto view WhatsApp status (true/false)",
-      "required": false,
-      "value": "false"
+      "value": "false",
+      "required": false
     },
     "AUTOLIKE_STATUS": {
       "description": "Auto like WhatsApp status (true/false)",
-      "required": false,
-      "value": "true"
+      "value": "true",
+      "required": false
     },
     "STATUS_LIKE_EMOJIS": {
       "description": "Emojis to use for liking status (comma-separated)",
-      "required": false,
-      "value": "💚,💙"
+      "value": "💚,🫟",
+      "required": false
     },
     "PREFIX": {
       "description": "Bot command prefix",
-      "required": false,
-      "value": "."
+      "value": ".",
+      "required": false
     },
     "BOT_EXPIRATION_DATE": {
       "description": "Choose your preferred bot expiration date in the format dd/mm/yy",
-      "required": false,
-      "value": "11/03/2040"
+      "value": "11/03/2040",
+      "required": false
     },
     "BOT_PIC": {
       "description": "Bot profile picture URL",
-      "required": false,
-      "value": "https://host.silvatech.co.ke/silvame.png"
+      "value": "https://i.ibb.co/PsZnb9NH/0d81ac6b1fb1.jpg",
+      "required": false
     },
     "BOTNAME": {
       "description": "Bot display name",
-      "required": false,
-      "value": "SILVA-MD"
+      "value": "KEITH-MD",
+      "required": false
     },
     "WHATSAPP_USERNAME": {
-      "description": "Add any of your WhatsApp usernames. This helps with the bot sudo default. Example: veske_rs",
+      "description": "add any of your whatsapp username. this help in bot sudo default. example; veske_rs",
+      "value": "keithkeizzah",
       "required": false
     },
     "AUTO_SOCIAL_DOWNLOAD": {
-      "description": "When true, the bot automatically downloads social media videos when you share a URL (TikTok, Instagram, YouTube and more).",
-      "required": false,
-      "value": "false"
+      "description": "When enabled true bot will automatically download social media videos when you share the url example for tiktok instagram youtube and many more",
+      "value": "false",
+      "required": false
     },
     "OWNER_NAME": {
-      "description": "Bot owner / author name",
-      "required": false,
-      "value": "SILVA TECH"
+      "description": "Your bot name",
+      "value": "Keith",
+      "required": false
     },
     "BOT_MODE": {
       "description": "Bot operation mode (public/private)",
-      "required": false,
-      "value": "public"
-    },
-    "SESSION_ID": {
-      "description": "Optional Silva~<gzip-base64> session payload; leave blank for QR pairing.",
+      "value": "public",
       "required": false
-    },
-    "SILVA_AUTH_DATABASE_URL": {
-      "description": "Optional PostgreSQL URL for persistent WhatsApp auth when the add-on uses a custom alias; otherwise use DATABASE_URL.",
-      "required": false
-    },
-    "SILVA_AUTH_NAMESPACE": {
-      "description": "Optional stable name for this bot's PostgreSQL WhatsApp auth state; use a different value for each linked WhatsApp account.",
-      "required": false
-    },
-    "SILVA_RESET_AUTH_TOKEN": {
-      "description": "Optional one-time reset trigger. Set a new unique value to archive stored auth and request fresh QR pairing; blank it after successful pairing.",
-      "required": false
-    },
-    "API_BASE_URL": {
-      "description": "Base URL for the bot pairing and utility API.",
-      "required": false,
-      "value": "https://host.silvatech.co.ke"
     }
   },
   "buildpacks": [
