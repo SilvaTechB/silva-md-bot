@@ -5,7 +5,8 @@ if (fs.existsSync('set.env')) {
     require('dotenv').config({ path: __dirname + '/set.env' });
 }
 
-const session = process.env.SESSION || '';
+const sessionId = process.env.SESSION_ID || process.env.SESSION || '';
+const session = sessionId;
 const dev = process.env.OWNER_NUMBER || '254748387614';
 
 const waUsername = process.env.WHATSAPP_USERNAME || 'keizzah4189';
@@ -58,6 +59,7 @@ const database = DATABASE_URL === './database.db'
 module.exports = {
   database,
   dev,
+  sessionId,
   session,
   waUsername,
   devUsernames,

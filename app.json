@@ -23,10 +23,6 @@
       "description": "Bot owner phone number without + or spaces. Example: 254748387615, 254796299159",
       "required": false
     },
-    "SESSION": {
-      "description": "Your WhatsApp session ID",
-      "required": true
-    },
     "AUTOVIEW_STATUS": {
       "description": "Auto view WhatsApp status (true/false)",
       "value": "false",
@@ -80,6 +76,10 @@
     "BOT_MODE": {
       "description": "Bot operation mode (public/private)",
       "value": "public",
+      "required": false
+    },
+    "SESSION_ID": {
+      "description": "Optional Silva~<gzip-base64> WhatsApp session payload; leave blank to pair with a QR code.",
       "required": false
     }
   },
