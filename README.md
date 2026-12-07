@@ -120,6 +120,23 @@
 
 </details>
 
+### Heroku troubleshooting
+
+| Symptom | Cause | Fix |
+|:--------|:------|:----|
+| `App creation failed. Please ensure you have valid values in the above form fields.` | The app name is uppercase, invalid, or already taken | Use a lowercase name such as `silva-md-nexus` |
+| `The content of app.json is not valid` / `app.json is not valid JSON` | Heroku could not fetch or validate the manifest | Deploy with the exact URL `https://www.heroku.com/deploy?template=https://github.com/SilvaTechB/silva-md-bot` — no `.git` suffix, no `/tree/main` |
+| `No PostgreSQL auth URL found (DATABASE_URL or SILVA_AUTH_DATABASE_URL)` in the logs | No Heroku Postgres is attached, so the WhatsApp session is lost on every restart | `heroku addons:create heroku-postgresql:essential-0 -a <app>` then `heroku dyno:restart -a <app>` |
+| `Socket initialization error: The value of "size" is out of range ... Received NaN` | Baileys failed while building the WhatsApp socket (corrupt or incompatible auth state, or an unsupported Node runtime) | Look for the `[socket-init] stack:` lines in `heroku logs --tail` — they point at the exact call — and confirm the dyno runs Node 20+ with `heroku run node -v -a <app>` |
+
+```sh
+heroku logs --tail -a <app>                      # live logs, includes [socket-init] stacks
+heroku config -a <app>                           # check that DATABASE_URL exists
+heroku addons:create heroku-postgresql:essential-0 -a <app>
+heroku dyno:restart -a <app>
+heroku run bash -a <app>                         # then: cat logs/errors_$(date +%F).log
+```
+
 <details>
 <summary><img src="https://img.shields.io/badge/🚂%20RAILWAY-$5%20Free%20Credits/Month-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" /></summary>
 

@@ -2046,6 +2046,8 @@ async function startKeith() {
         // Load settings before starting
         await loadBotSettings();
 
+        KeithLogger.info(`Runtime: Node ${process.version} | dyno ${process.env.DYNO || 'local'} | slug ${(process.env.HEROKU_SLUG_COMMIT || 'unknown').slice(0, 7)}`);
+
         const version = [2, 3000, 1056616254];
         const { state, saveCreds } = await usePostgresAuthState(sessionDir);
         if (isPersistentAuthConfigured()) {
@@ -3853,6 +3855,9 @@ process.on('SIGINT', cleanup);
 process.on('SIGTERM', cleanup);
 
     } catch (error) {
+        // The logger box only prints error.message; emit the full stack so hosted
+        // logs (Heroku, Railway, Koyeb) show which call actually failed.
+        if (error && error.stack) console.error('[socket-init] stack:\n' + error.stack);
         KeithLogger.error('Socket initialization error:', error);
         setTimeout(() => reconnectWithRetry(), RECONNECT_DELAY);
     }
