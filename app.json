@@ -1,128 +1,121 @@
 {
-  "name": "silva-md",
-  "description": "Silva MD — A feature-rich multi-device WhatsApp bot with 1400+ commands, primary AI agent, encrypted memory, auto-status, anti-delete, and sudo system. Built with Node.js and Baileys.",
-  "keywords": ["silva-md", "whatsapp", "baileys", "bot", "multi-device", "ai", "chatbot", "whatsapp-bot", "nodejs"],
-  "logo": "https://files.catbox.moe/5uli5p.jpeg",
-  "repository": "https://github.com/SilvaTechB/silva-md-bot",
-  "website": "https://silvatech.co.ke",
+  "name": "SILVA-MD",
+  "description": "This is a simple whatsapp bot built with nodejs to make your WhatsApp enjoyable",
+  "keywords": [
+    "silva-md",
+    "bot",
+    "whatsapp",
+    "silva-tech",
+    "whatsapp-stickers",
+    "anime",
+    "whatsapp-bot",
+    "whatsapp-sticker-bot",
+    "whatsapp-botto",
+    "baileys",
+    "baileys-md",
+    "md-bot"
+  ],
+  "website": "https://host.silvatech.co.ke",
+  "repository": "https://github.com/SilvaTechB/silva-md-bot.git",
+  "logo": "https://host.silvatech.co.ke/silvame.png",
   "success_url": "/",
-  "stack": "heroku-26",
   "env": {
-    "SESSION_ID": {
-      "description": "Your WhatsApp session ID. Get it from the pairing page.",
-      "required": true,
-      "value": ""
-    },
     "OWNER_NUMBER": {
-      "description": "Owner WhatsApp number with country code (e.g. 254712345678).",
-      "required": true,
-      "value": ""
+      "description": "Bot owner phone number without + or spaces.",
+      "required": false,
+      "value": "254755257907"
+    },
+    "AUTOVIEW_STATUS": {
+      "description": "Auto view WhatsApp status (true/false)",
+      "value": "false",
+      "required": false
+    },
+    "AUTOLIKE_STATUS": {
+      "description": "Auto like WhatsApp status (true/false)",
+      "value": "true",
+      "required": false
+    },
+    "STATUS_LIKE_EMOJIS": {
+      "description": "Emojis to use for liking status (comma-separated)",
+      "value": "\ud83d\udc9a,\ud83e\udedf",
+      "required": false
     },
     "PREFIX": {
-      "description": "Command prefix. Single: '.' | Multiple: '.,!,/,?' | Any symbol: 'any' | No prefix: 'none'.",
-      "required": false,
-      "value": "."
+      "description": "Bot command prefix",
+      "value": ".",
+      "required": false
     },
-    "MODE": {
-      "description": "Bot mode: public (everyone), private (owner only), group (groups only), inbox (DM only), both (public).",
-      "required": false,
-      "value": "public"
+    "BOT_EXPIRATION_DATE": {
+      "description": "Choose your preferred bot expiration date in the format dd/mm/yy",
+      "value": "11/03/2040",
+      "required": false
     },
-    "BOT_NAME": {
-      "description": "Bot display name shown in menus and greetings.",
-      "required": false,
-      "value": "✦ Silva ✦ MD ✦"
+    "BOT_PIC": {
+      "description": "Bot profile picture URL",
+      "value": "https://host.silvatech.co.ke/silvame.png",
+      "required": false
+    },
+    "BOTNAME": {
+      "description": "Bot display name",
+      "value": "SILVA-MD",
+      "required": false
+    },
+    "WHATSAPP_USERNAME": {
+      "description": "add any of your whatsapp username. this help in bot sudo default. example; veske_rs",
+      "value": "",
+      "required": false
+    },
+    "AUTO_SOCIAL_DOWNLOAD": {
+      "description": "When enabled true bot will automatically download social media videos when you share the url example for tiktok instagram youtube and many more",
+      "value": "false",
+      "required": false
     },
     "OWNER_NAME": {
-      "description": "Bot owner's display name.",
-      "required": false,
-      "value": "Silva MD"
+      "description": "Bot owner / author name",
+      "value": "SILVA TECH",
+      "required": false
     },
-    "THEME": {
-      "description": "Bot theme/voice. Options: silva, adam, ayanokoji, edith, friday, genos, gideon, gojo, goku, luffy, naruto, nezuko, parker, secktor, suhail, zerotwo, itachi, batman, thanos.",
-      "required": false,
-      "value": "silva"
+    "MODE": {
+      "description": "Bot operation mode (public/private)",
+      "value": "public",
+      "required": false
     },
-    "ALIVE_IMG": {
-      "description": "Image URL shown with the alive/menu command.",
-      "required": false,
-      "value": "https://files.catbox.moe/5uli5p.jpeg"
-    },
-    "GEMINI_API_KEY": {
-      "description": "Google Gemini API key for advanced AI responses. Get it from ai.google.dev.",
+    "SESSION_ID": {
+      "description": "Optional Silva~<gzip-base64> session payload; leave blank for QR pairing.",
       "required": false,
       "value": ""
     },
-    "DATABASE_URL": {
-      "description": "Optional private Postgres connection URL. Add it in the deployment secret panel, not in this public file.",
-      "required": false,
-      "value": "postgresql://neondb_owner:npg_kNcL1MgIQDE8@ep-mute-pine-b7fme7ik-pooler.c-13.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-    },
-    "ANTIDELETE_GROUP": {
-      "description": "Recover deleted messages in groups (true/false).",
-      "required": false,
-      "value": "true"
-    },
-    "ANTIDELETE_PRIVATE": {
-      "description": "Recover deleted messages in private chats (true/false).",
-      "required": false,
-      "value": "true"
-    },
-    "AUTO_STATUS_SEEN": {
-      "description": "Auto-view all WhatsApp status updates (true/false).",
-      "required": false,
-      "value": "true"
-    },
-    "AUTO_STATUS_REACT": {
-      "description": "Auto-react to status updates with emoji (true/false).",
-      "required": false,
-      "value": "true"
-    },
-    "ALWAYS_ONLINE": {
-      "description": "Keep bot always shown as online (true/false).",
-      "required": false,
-      "value": "true"
-    },
-    "ANTIVV": {
-      "description": "Auto-recover view-once messages (true/false).",
-      "required": false,
-      "value": "true"
-    },
-    "ANTILINK": {
-      "description": "Auto-remove links in groups (true/false).",
-      "required": false,
-      "value": "false"
-    },
-    "ANTICALL": {
-      "description": "Auto-reject all incoming WhatsApp calls and notify owner (true/false).",
-      "required": false,
-      "value": "true"
-    },
-    "TIMEZONE": {
-      "description": "Timezone for date/time features (e.g. Africa/Nairobi, America/New_York).",
-      "required": false,
-      "value": "Africa/Nairobi"
-    },
-    "AUTO_JOIN_GROUPS": {
-      "description": "Comma-separated group invite codes to auto-join on startup. Leave blank to disable.",
+    "SILVA_AUTH_DATABASE_URL": {
+      "description": "Optional PostgreSQL URL for persistent WhatsApp auth when the add-on uses a custom alias; otherwise use DATABASE_URL.",
       "required": false,
       "value": ""
     },
-    "PORT": {
-      "description": "HTTP server port for the web dashboard.",
+    "SILVA_AUTH_NAMESPACE": {
+      "description": "Optional stable name for this bot's PostgreSQL WhatsApp auth state; use a different value for each linked WhatsApp account.",
       "required": false,
-      "value": "25680"
-    }
-  },
-  "formation": {
-    "web": {
-      "quantity": 1,
-      "size": "basic"
+      "value": ""
+    },
+    "SILVA_RESET_AUTH_TOKEN": {
+      "description": "Optional one-time reset trigger. Set a new unique value to archive stored auth and request fresh QR pairing; blank it after successful pairing.",
+      "required": false,
+      "value": ""
+    },
+    "API_BASE_URL": {
+      "description": "Base URL for the bot pairing and utility API.",
+      "value": "https://host.silvatech.co.ke",
+      "required": false
     }
   },
   "buildpacks": [
     {
       "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+    }
+  ],
+  "stack": "heroku-24",
+  "addons": [
+    {
+      "plan": "heroku-postgresql:essential-0",
+      "as": "DATABASE"
     }
   ]
 }

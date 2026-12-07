@@ -1,0 +1,19 @@
+[2026-12-07T07:20:57.493Z] [ERROR] Failed to load Group.js:
+Error: Cannot find module '../database/activeusers'
+Require stack:
+- /home/project/Cmds/Group.js
+- /home/project/index.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (/home/project/Cmds/Group.js:7:63)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+[2026-12-07T07:48:17.777Z] [ERROR] Bad session file, delete it and scan again
+
+[2026-12-07T07:50:48.776Z] [ERROR] Bad session file, delete it and scan again
+
