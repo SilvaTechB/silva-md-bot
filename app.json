@@ -1,5 +1,5 @@
 {
-  "name": "keith-md",
+  "name": "SILVA-MD-BOT",
   "description": "This is a simple whatsapp bot built with nodejs to make your WhatsApp enjoyable",
   "keywords": [
     "bot",
@@ -25,8 +25,8 @@
     },
     "AUTOVIEW_STATUS": {
       "description": "Auto view WhatsApp status (true/false)",
-      "value": "false",
-      "required": false
+      "value": "true",
+      "required": true
     },
     "AUTOLIKE_STATUS": {
       "description": "Auto like WhatsApp status (true/false)",
@@ -35,17 +35,17 @@
     },
     "STATUS_LIKE_EMOJIS": {
       "description": "Emojis to use for liking status (comma-separated)",
-      "value": "💚,🫟",
+      "value": "💚,💛",
       "required": false
     },
     "PREFIX": {
       "description": "Bot command prefix",
       "value": ".",
-      "required": false
+      "required": true
     },
     "BOT_EXPIRATION_DATE": {
       "description": "Choose your preferred bot expiration date in the format dd/mm/yy",
-      "value": "11/03/2040",
+      "value": "11/03/2140",
       "required": false
     },
     "BOT_PIC": {
@@ -55,12 +55,12 @@
     },
     "BOTNAME": {
       "description": "Bot display name",
-      "value": "KEITH-MD",
+      "value": "SILVA-MD",
       "required": false
     },
     "WHATSAPP_USERNAME": {
       "description": "add any of your whatsapp username. this help in bot sudo default. example; veske_rs",
-      "value": "keithkeizzah",
+      "value": "silvatechnexus",
       "required": false
     },
     "AUTO_SOCIAL_DOWNLOAD": {
@@ -70,7 +70,7 @@
     },
     "OWNER_NAME": {
       "description": "Your bot name",
-      "value": "Keith",
+      "value": "SILVA",
       "required": false
     },
     "BOT_MODE": {
@@ -80,7 +80,7 @@
     },
     "SESSION_ID": {
       "description": "Optional Silva~<gzip-base64> WhatsApp session payload; leave blank to pair with a QR code.",
-      "required": false
+      "required": true
     }
   },
   "buildpacks": [
