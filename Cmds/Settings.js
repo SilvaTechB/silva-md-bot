@@ -14,6 +14,7 @@ const fs = require('fs/promises');
 const { getGreetSettings, updateGreetSettings, clearRepliedContacts } = require('../database/greet');
 const { getPresenceSettings, updatePresenceSettings } = require('../database/presence');
 const { updateSettings, getSettings } = require('../database/settings');
+const { getSilvaMdBrand } = require('../lib/branding');
 
 //========================================================================================================================
 
@@ -2591,7 +2592,7 @@ async (from, client, conText) => {
 
   if (!subcommand) {
     const status = settings.status === 'on' ? '✅ ON' : '❌ OFF';
-    const currentBotName = botSettings.botname || 'Silva-MD';
+    const currentBotName = botSettings.botname || getSilvaMdBrand();
     const currentTimezone = botSettings.timezone || 'Africa/Nairobi';
 
     return reply(

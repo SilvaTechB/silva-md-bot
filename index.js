@@ -53,6 +53,7 @@ const stream = require('stream');
 const FormData = require('form-data');
 const pipeline = promisify(stream.pipeline);
 const { globalContextInfo } = require('./lib/globalContextInfo');
+const { getSilvaMdBrand } = require('./lib/branding');
 
 //========================================================================================================================
 // Database Imports
@@ -2213,7 +2214,7 @@ async function startAutoBio() {
                 try {
                     const date = new Date();
                     const timezone = botSettings.timezone || 'Africa/Nairobi';
-                    const botname = botSettings.botname || 'Silva-MD';
+                    const botname = botSettings.botname || getSilvaMdBrand();
 
                     const formattedDate = date.toLocaleString('en-US', {
                         timeZone: timezone
@@ -3464,7 +3465,7 @@ if (connection === "open") {
 
     // Multi-colored text
     console.log(chalk.magentaBright('✨ ') +
-                chalk.cyanBright('SILVA MD') +
+                chalk.cyanBright(getSilvaMdBrand()) +
                 chalk.magentaBright(' ✨') +
                 chalk.blueBright(' is now active and connected!\n'));
 
@@ -3477,7 +3478,7 @@ if (connection === "open") {
         setTimeout(async () => {
             try {
                 const totalCommands = commands.filter((command) => command.pattern).length;
-                KeithLogger.success('🗿Silva Md is connected to Whatsapp and active💥');
+                KeithLogger.success(`🗿${getSilvaMdBrand()} is connected to Whatsapp and active💥`);
 
                 const currentBotName = botSettings.botname || botname;
                 const currentMode = botSettings.mode || mode;

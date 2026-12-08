@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize');
 const { database } = require('../settings');
+const { getSilvaMdBrand } = require('../lib/branding');
 
 const AutoBioDB = database.define('autobio', {
     status: {
@@ -9,7 +10,7 @@ const AutoBioDB = database.define('autobio', {
     },
     message: {
         type: DataTypes.STRING,
-        defaultValue: 'SILVA-MD Always active!',
+        defaultValue: `${getSilvaMdBrand()} Always active!`,
         allowNull: false
     }
 }, {
@@ -35,7 +36,7 @@ async function getAutoBioSettings() {
         return settings;
     } catch (error) {
         console.error('Error getting AutoBio settings:', error);
-        return { status: 'off', message: 'SILVA-MD Always active!' };
+        return { status: 'off', message: `${getSilvaMdBrand()} Always active!` };
     }
 }
 

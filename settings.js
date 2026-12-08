@@ -1,5 +1,6 @@
 const fs = require('fs-extra');
 const path = require('path');
+const { getSilvaMdBrand } = require('./lib/branding');
 
 if (fs.existsSync('set.env')) {
     require('dotenv').config({ path: __dirname + '/set.env' });
@@ -26,12 +27,13 @@ const noPrefixWords = ['none', 'null', 'nil', 'off', 'empty', 'no', 'noprefix'];
 const rawPrefix = (process.env.PREFIX || '').trim();
 const botPrefix = noPrefixWords.includes(rawPrefix.toLowerCase()) ? '' : (rawPrefix || '.');
 const botAuthor = process.env.OWNER_NAME || "SILVA";
+const defaultSilvaMdBrand = getSilvaMdBrand();
 const botexpiration = process.env.BOT_EXPIRATION_DATE || "11/03/2140";
 const botUrl = process.env.BOT_PIC || "https://host.silvatech.co.ke/silvame.png";
 const botGurl = process.env.BOT_GURL || "https://github.com/SilvaTechB/silva-md-bot";
 const botTimezone = process.env.BOT_TIMEZONE || "Africa/Nairobi";
-const botBotname = process.env.BOTNAME || "SILVA-MD";
-const botPackname = process.env.BOT_PACKNAME || "SILVA-MD";
+const botBotname = process.env.BOTNAME || defaultSilvaMdBrand;
+const botPackname = process.env.BOT_PACKNAME || defaultSilvaMdBrand;
 const botMode = process.env.BOT_MODE || "public";
 const botSessionName = process.env.BOT_SESSION_NAME || "silva-md";
 const autosocialdownload = process.env.AUTO_SOCIAL_DOWNLOAD || "false";

@@ -5,6 +5,7 @@ const AdmZip = require('adm-zip');
 const fs = require('fs-extra');
 const path = require('path');
 const axios = require('axios');
+const { getSilvaMdBrand } = require('../lib/branding');
 
 // DB Model for tracking updates
 const UpdateDB = database.define('bot_updates', {
@@ -71,7 +72,7 @@ async function syncFiles(source, target) {
 keith({
   pattern: "update",
   aliases: ["upgrade", "sync"],
-  description: "Update SILVA-MD from remote repository",
+  description: `Update ${getSilvaMdBrand()} from remote repository`,
   category: "System",
   filename: __filename,
   reaction: "🔄"

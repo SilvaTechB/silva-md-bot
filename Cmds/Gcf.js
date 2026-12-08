@@ -4,6 +4,7 @@ const Module = require('module');
 const { execFile } = require('child_process');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { keith, commands } = require('../commandHandler');
+const { getSilvaMdBrand } = require('../lib/branding');
 
 const ROOT = path.join(__dirname, '..');
 const MAX_CODE_BYTES = 1024 * 1024;
@@ -132,7 +133,7 @@ const box = (title, msg) => `*${title}*\n\n${String(msg)}`;
 keith({
   pattern: "run",
   aliases: ["runplugin"],
-  description: "Reply to a Silva-MD plugin (text or .js file) to execute it and see its response (Owner only)",
+  description: `Reply to a ${getSilvaMdBrand()} plugin (text or .js file) to execute it and see its response (Owner only)`,
   category: "dev",
   filename: __filename
 }, async (from, client, conText) => {

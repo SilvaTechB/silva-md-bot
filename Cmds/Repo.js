@@ -6,6 +6,7 @@ const { randomUUID } = require('crypto');
 const { prepareWAMessageMedia } = require('@whiskeysockets/baileys');
 const sharp = require('sharp');
 const { globalContextInfo } = require('../lib/globalContextInfo');
+const { getSilvaMdBrand } = require('../lib/branding');
 
 const additionalNodes = [
   {
@@ -27,7 +28,7 @@ const additionalNodes = [
 keith({
   pattern: "repo",
   aliases: ["script", "sc"],
-  description: "Send SILVA-MD GitHub repo information",
+  description: `Send ${getSilvaMdBrand()} GitHub repo information`,
   category: "General",
   filename: __filename
 }, async (from, client, conText) => {
@@ -177,7 +178,7 @@ keith({
 keith({
   pattern: "repo2",
   aliases: ["script2", "sc2"],
-  description: "Send SILVA-MD GitLab repo information",
+  description: `Send ${getSilvaMdBrand()} GitLab repo information`,
   category: "General",
   filename: __filename
 }, async (from, client, conText) => {

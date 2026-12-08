@@ -1,6 +1,7 @@
 
 const { DataTypes } = require('sequelize');
 const { database } = require('../settings');
+const { getSilvaMdBrand } = require('../lib/branding');
 
 const AntiDeleteDB = database.define('antidelete', {
     status: {
@@ -10,7 +11,7 @@ const AntiDeleteDB = database.define('antidelete', {
     },
     notification: {
         type: DataTypes.STRING,
-        defaultValue: ' *SILVA ANTIDELETE*',
+        defaultValue: ` *${getSilvaMdBrand()} ANTIDELETE*`,
         allowNull: false
     },
     includeGroupInfo: {
@@ -53,7 +54,7 @@ async function getAntiDeleteSettings() {
         console.error('Error getting anti-delete settings:', error);
         return {
             status: true,
-            notification: ' *SILVA ANTIDELETE*',
+            notification: ` *${getSilvaMdBrand()} ANTIDELETE*`,
             includeGroupInfo: true,
             includeMedia: true
         };

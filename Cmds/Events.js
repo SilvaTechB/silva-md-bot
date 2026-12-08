@@ -1,5 +1,6 @@
 const { keith } = require('../commandHandler');
 const axios = require('axios');
+const { getSilvaMdBrand } = require('../lib/branding');
 
 // ============================================================
 // STANDINGS COMMAND WITH TABLE
@@ -93,7 +94,7 @@ keith({
         { type: 'suggest', suggestion: ['Show top scorers', 'View fixtures', 'Another league'] }
       ], {
         title: '📊 League Standings',
-        footer: '⚡ Data provided by Silva-MD Bot'
+        footer: `⚡ Data provided by ${getSilvaMdBrand()} Bot`
       });
 
     } catch (err) {
@@ -197,7 +198,7 @@ keith({
         { type: 'suggest', suggestion: ['Show standings', 'View fixtures', 'Another league'] }
       ], {
         title: '⚽ Top Scorers',
-        footer: '⚡ Data provided by Silva-MD Bot'
+        footer: `⚡ Data provided by ${getSilvaMdBrand()} Bot`
       });
 
     } catch (err) {
@@ -300,7 +301,7 @@ keith({
         { type: 'suggest', suggestion: ['Show standings', 'Show top scorers', 'Another league'] }
       ], {
         title: '📅 Upcoming Matches',
-        footer: '⚡ Data provided by Silva-MD Bot'
+        footer: `⚡ Data provided by ${getSilvaMdBrand()} Bot`
       });
 
     } catch (err) {
