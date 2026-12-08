@@ -3185,18 +3185,47 @@ await detectAndHandleStatusMention(client, ms, isBotAdmin, isAdmin, isSuperAdmin
 //========================================================================================================================
 
 
-     const contactMessage = {
-    key: { fromMe: false, participant: "0@s.whatsapp.net", remoteJid: "status@broadcast" },
-    message: {
+const contactMessage = {
+	    key: { fromMe: false, participant: "0@s.whatsapp.net", remoteJid: "status@broadcast" },
+	    message: {
         contactMessage: {
             displayName: pushName,
             vcard: `BEGIN:VCARD\nVERSION:3.0\nN:;${pushName};;;;\nFN:${pushName}\nitem1.TEL;waid=${sender?.split('@')[0] ?? 'unknown'}:${sender?.split('@')[0] ?? 'unknown'}\nitem1.X-ABLabel:Ponsel\nEND:VCARD`,
         },
-    },
+	    },
+	};
+
+const sendCommandMessage = async (jid, message, options) => {
+    if (!message || typeof message !== 'object' || Array.isArray(message)) {
+        return client.sendMessage(jid, message, options);
+    }
+
+    // Reactions, deletes, and edits are protocol/control messages, not user-facing
+    // command replies, so leave them unchanged.
+    const isControlMessage = message.react || message.delete || message.edit || message.protocolMessage;
+    if (isControlMessage) {
+        return client.sendMessage(jid, message, options);
+    }
+
+    return client.sendMessage(jid, {
+        ...message,
+        contextInfo: {
+            ...(message.contextInfo || {}),
+            ...globalContextInfo
+        }
+    }, options);
 };
 
+const commandClient = new Proxy(client, {
+    get(target, property, receiver) {
+        if (property === 'sendMessage') return sendCommandMessage;
+        const value = Reflect.get(target, property, receiver);
+        return typeof value === 'function' ? value.bind(target) : value;
+    }
+});
+
 const reply = (teks) => {
-    client.sendMessage(from, { text: teks }, { quoted: contactMessage });
+    sendCommandMessage(from, { text: teks }, { quoted: contactMessage });
 };
 
 
@@ -3405,13 +3434,13 @@ const reply = (teks) => {
                 };
 
 
-                await keithCmd.function(from, client, conText);
+                await keithCmd.function(from, commandClient, conText);
                 KeithLogger.success(`Command ${cmd} executed successfully`);
 
             } catch (error) {
                 KeithLogger.error(`Command error [${cmd}]:`, error);
                 try {
-                    await client.sendMessage(from, {
+                    await sendCommandMessage(from, {
                         text: `😡Command failed: ${error.message}`
                     }, { quoted: ms });
                 } catch (sendErr) {
