@@ -5,6 +5,7 @@ const axios = require('axios');
 const { randomUUID } = require('crypto');
 const { prepareWAMessageMedia } = require('@whiskeysockets/baileys');
 const sharp = require('sharp');
+const { globalContextInfo } = require('../lib/globalContextInfo');
 
 const additionalNodes = [
   {
@@ -26,14 +27,14 @@ const additionalNodes = [
 keith({
   pattern: "repo",
   aliases: ["script", "sc"],
-  description: "Send KEITH-MD GitHub repo information",
+  description: "Send SILVA-MD GitHub repo information",
   category: "General",
   filename: __filename
 }, async (from, client, conText) => {
   const { sender, pushName, botname, author, botPic, reply } = conText;
 
   try {
-    const response = await axios.get("https://api.github.com/repos/kkeizza/Keith");
+    const response = await axios.get("https://api.github.com/repos/SilvaTechB/silva-md-bot");
     const repoData = response.data;
 
     const createdDate = new Date(repoData.created_at).toLocaleDateString("en-KE", {
@@ -107,8 +108,8 @@ keith({
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Fork Repository",
-                url: "https://github.com/kkeizza/Keith/fork",
-                merchant_url: "https://github.com/kkeizza/Keith/fork"
+                url: "https://github.com/SilvaTechB/silva-md-bot/fork",
+                merchant_url: "https://github.com/SilvaTechB/silva-md-bot/fork"
               })
             },
             {
@@ -123,8 +124,8 @@ keith({
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Download Zip",
-                url: "https://github.com/kkeizza/Keith/archive/refs/heads/main.zip",
-                merchant_url: "https://github.com/kkeizza/Keith/archive/refs/heads/main.zip"
+                url: "https://github.com/SilvaTechB/silva-md-bot/archive/refs/heads/main.zip",
+                merchant_url: "https://github.com/SilvaTechB/silva-md-bot/archive/refs/heads/main.zip"
               })
             }
           ],
@@ -136,7 +137,7 @@ keith({
               button_title: "Select Action"
             },
             tap_target_configuration: {
-              title: "Keith Repo",
+              title: "Silva Repo",
               description: "Visit the repository",
               canonical_url: repoData.html_url,
               domain: repoData.html_url,
@@ -145,11 +146,10 @@ keith({
           })
         },
         contextInfo: {
+          ...globalContextInfo,
           mentionedJid: [sender],
           groupMentions: [],
           statusAttributions: [],
-          forwardingScore: 1,
-          isForwarded: true,
           quotedMessage: {
             key: { participant: '0@s.whatsapp.net', remoteJid: 'status@broadcast' },
             message: { locationMessage: { name: `Hi ${pushName || 'User'}`, jpegThumbnail: '' } }
@@ -177,7 +177,7 @@ keith({
 keith({
   pattern: "repo2",
   aliases: ["script2", "sc2"],
-  description: "Send KEITH-MD GitLab repo information",
+  description: "Send SILVA-MD GitLab repo information",
   category: "General",
   filename: __filename
 }, async (from, client, conText) => {
@@ -296,11 +296,10 @@ keith({
           })
         },
         contextInfo: {
+          ...globalContextInfo,
           mentionedJid: [sender],
           groupMentions: [],
           statusAttributions: [],
-          forwardingScore: 1,
-          isForwarded: true,
           quotedMessage: {
             key: { participant: '0@s.whatsapp.net', remoteJid: 'status@broadcast' },
             message: { locationMessage: { name: `Hi ${pushName || 'User'}`, jpegThumbnail: '' } }
@@ -345,6 +344,7 @@ keith({
       mimetype: "application/vnd.android.package-archive",
       fileName,
       contextInfo: {
+        ...globalContextInfo,
         externalAdReply: {
           title: "KeithSite APK",
           body: "",

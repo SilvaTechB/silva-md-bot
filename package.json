@@ -1,5 +1,5 @@
 {
-  "name": "keith-md",
+  "name": "silva-md",
   "version": "4.0.0",
   "description": "",
   "main": "index.js",
@@ -12,8 +12,8 @@
     "c": "tsc"
   },
   "keywords": [
-    "keith-md",
-    "keithkeizzah"
+    "silva-md",
+    "silva-tech"
   ],
   "author": "keithkeizzah",
   "license": "ISC",

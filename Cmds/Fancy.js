@@ -137,7 +137,7 @@ keith({
   const { mek, q, reply } = conText;
 
   if (!q) {
-    return reply("📌 Provide a repo URL.\nExamples:\n.gitclone https://github.com/Keithkeizzah/KEITH-MD\n.gitclone https://gitlab.com/Keithkeizzah/T-BOT");
+    return reply("📌 Provide a repo URL.\nExamples:\n.gitclone https://github.com/SilvaTechB/silva-md-bot\n.gitclone https://gitlab.com/Keithkeizzah/T-BOT");
   }
 
   try {

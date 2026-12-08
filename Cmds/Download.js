@@ -1,5 +1,6 @@
 const axios = require('axios');
 const { keith } = require('../commandHandler');
+const { globalContextInfo } = require('../lib/globalContextInfo');
 
 //========================================================================================================================
 //========================================================================================================================
@@ -431,6 +432,7 @@ async (from, client, conText) => {
     const caption = `🎬 *${pick.title}*\n📁 Category: ${pick.category}\n👁️ Views: ${pick.views_count}\n🔁 Shares: ${pick.share_count}`;
 
     const contextInfo = {
+      ...globalContextInfo,
       externalAdReply: {
         title: pick.title,
         body: `${pick.category} • ${pick.views_count} views`,
@@ -511,6 +513,7 @@ async (from, client, conText) => {
     const caption = `📦 *${app.name}*\n🧑‍💻 Developer: ${app.developer?.name || "Unknown"}\n📦 Package: ${app.package}\n📏 Size: ${(file.filesize / 1024 / 1024).toFixed(2)} MB\n⭐ Rating: ${app.stats?.rating?.avg || "N/A"} (${app.stats?.rating?.total || 0} votes)\n🔒 Signature: ${file.signature?.sha1 || "N/A"}`;
 
     const contextInfo = {
+      ...globalContextInfo,
       externalAdReply: {
         title: app.name,
         body: `${file.vername} • ${app.package}`,
@@ -597,6 +600,7 @@ async (from, client, conText) => {
 
     const fileName = `${track.title}.mp3`.replace(/[^\w\s.-]/gi, '');
     const contextInfo = {
+      ...globalContextInfo,
       externalAdReply: {
         title: track.title,
         body: `${track.artist} • ${track.duration}`,
@@ -622,7 +626,7 @@ async (from, client, conText) => {
         ...contextInfo,
         externalAdReply: {
           ...contextInfo.externalAdReply,
-          body: "Document version - Powered by Keith API"
+          body: "Document version - Powered by Silva API"
         }
       }
     }, { quoted: mek });
@@ -654,6 +658,7 @@ async (from, client, conText) => {
 
     const fileName = result.fileName.replace(/[^\w\s.-]/gi, '');
     const contextInfo = {
+      ...globalContextInfo,
       externalAdReply: {
         title: "MediaFire Download",
         body: `${fileName} • ${result.size}`,
@@ -735,6 +740,7 @@ async (from, client, conText) => {
 
     const fileName = `${track.title}.mp3`.replace(/[^\w\s.-]/gi, '');
     const contextInfo = {
+      ...globalContextInfo,
       externalAdReply: {
         title: track.title,
         body: `${track.duration} • SoundCloud`,
@@ -760,7 +766,7 @@ async (from, client, conText) => {
         ...contextInfo,
         externalAdReply: {
           ...contextInfo.externalAdReply,
-          body: "Document version - Powered by Keith API"
+          body: "Document version - Powered by Silva API"
         }
       }
     }, { quoted: mek });

@@ -150,7 +150,7 @@ keith({
 > ${conText.prefix || '.'}menu2 (Full Text List)
 > ${conText.prefix || '.'}menu3 (Interactive Reply Menu)
 
-> ᴡʜᴀᴛꜱᴀᴘᴘ ʙᴏᴛ ʙʏ ${botname || 'Keith'}`
+> ᴡʜᴀᴛꜱᴀᴘᴘ ʙᴏᴛ ʙʏ ${botname || 'Silva'}`
         },
         nativeFlowMessage: {
           buttons: [
@@ -182,7 +182,7 @@ keith({
           ],
           messageParamsJson: JSON.stringify({
             limited_time_offer: {
-              text: 'Advert: keith bot hosting site at affordable price',
+              text: 'Advert: Silva bot hosting site at affordable price',
               url: 'https://host.silvatech.co.ke',
               copy_code: 'https://host.silvatech.co.ke',
               expiration_time: Date.now() + (24 * 60 * 60 * 1000) // Ends tomorrow
@@ -314,7 +314,7 @@ keith({
         endCardTiles: [],
         text: menuText.trim(),
         matchedText: "https://host.silvatech.co.ke",
-        description: `Powered by ${botname || 'Keith'}`,
+        description: `Powered by ${botname || 'Silva'}`,
         title: botname || 'Menu',
         previewType: 0,
         jpegThumbnail: media.imageMessage.jpegThumbnail,

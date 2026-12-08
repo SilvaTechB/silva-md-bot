@@ -2591,7 +2591,7 @@ async (from, client, conText) => {
 
   if (!subcommand) {
     const status = settings.status === 'on' ? '✅ ON' : '❌ OFF';
-    const currentBotName = botSettings.botname || 'Keith-MD';
+    const currentBotName = botSettings.botname || 'Silva-MD';
     const currentTimezone = botSettings.timezone || 'Africa/Nairobi';
 
     return reply(

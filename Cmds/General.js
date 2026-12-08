@@ -225,7 +225,7 @@ keith({
   const { mek, q, reply } = conText;
 
   if (!q) {
-    return reply("📌 Provide a GitHub repo URL.\nExample: .gitclone https://github.com/Keithkeizzah/KEITH-MD");
+    return reply("📌 Provide a GitHub repo URL.\nExample: .gitclone https://github.com/SilvaTechB/silva-md-bot");
   }
 
   try {

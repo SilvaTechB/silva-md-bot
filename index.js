@@ -52,6 +52,7 @@ const { promisify } = require('util');
 const stream = require('stream');
 const FormData = require('form-data');
 const pipeline = promisify(stream.pipeline);
+const { globalContextInfo } = require('./lib/globalContextInfo');
 
 //========================================================================================================================
 // Database Imports
@@ -587,7 +588,7 @@ const expiryDisplay = getExpiryDisplay();
 // so existing code below that already uses `apiUrl` keeps working unchanged.
 const apiUrl = apiBaseUrl;
 
-// API call to Keith AI Text
+// API call to Silva AI Text
 async function getAIResponse(message, userJid) {
     try {
         const history = await getConversationHistory(userJid, 5);
@@ -615,7 +616,7 @@ async function getAIResponse(message, userJid) {
     }
 }
 
-// API call to Keith AI Text-to-Speech
+// API call to Silva AI Text-to-Speech
 async function getAIAudioResponse(message, voice = 'Kimberly') {
     try {
         const response = await axios.get(`${apiUrl}/ai/text2speech?q=${encodeURIComponent(message)}&voice=${voice}`);
@@ -635,7 +636,7 @@ async function getAIAudioResponse(message, voice = 'Kimberly') {
     }
 }
 
-// API call to Keith AI Text-to-Video
+// API call to Silva AI Text-to-Video
 async function getAIVideoResponse(message) {
     try {
         const response = await axios.get(`${apiUrl}/text2video?q=${encodeURIComponent(message)}`);
@@ -655,7 +656,7 @@ async function getAIVideoResponse(message) {
     }
 }
 
-// API call to Keith AI Image Generation (Flux)
+// API call to Silva AI Image Generation (Flux)
 async function getAIImageResponse(message) {
     try {
         const response = await axios.get(`${apiUrl}/ai/magicstudio?prompt=${encodeURIComponent(message)}`);
@@ -671,7 +672,7 @@ async function getAIImageResponse(message) {
     }
 }
 
-// API call to Keith AI Vision Analysis
+// API call to Silva AI Vision Analysis
 async function getAIVisionResponse(imageUrl, question) {
     try {
         const response = await axios.get(`${apiUrl}/ai/gemini-vision?image=${encodeURIComponent(imageUrl)}&q=${encodeURIComponent(question)}`);
@@ -1997,7 +1998,7 @@ async function startKeith() {
         const keithSock = {
             version,
             logger: pino({ level: "silent" }),
-            browser: ['KEITH-MD', "safari", "1.0.0"],
+            browser: ['SILVA-MD', "safari", "1.0.0"],
             auth: {
                 creds: state.creds,
                 keys: makeCacheableSignalKeyStore(state.keys, pino({ level: "silent" }))
@@ -2212,7 +2213,7 @@ async function startAutoBio() {
                 try {
                     const date = new Date();
                     const timezone = botSettings.timezone || 'Africa/Nairobi';
-                    const botname = botSettings.botname || 'Keith-MD';
+                    const botname = botSettings.botname || 'Silva-MD';
 
                     const formattedDate = date.toLocaleString('en-US', {
                         timeZone: timezone
@@ -2313,9 +2314,8 @@ async function sendDeletedMessageNotification(client, settings, {
                        `• Chat type: ${isGroup ? 'Group' : 'Private'}`;
 
     const contextInfo = {
+        ...globalContextInfo,
         mentionedJid: [deleterJid, senderJid],
-        forwardingScore: 0,
-        isForwarded: false
     };
 
     const targetJid = settings.sendToOwner ?
@@ -2855,7 +2855,7 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
 
     const repliedMessage = ms.message?.extendedTextMessage?.contextInfo?.quotedMessage || null;
     const type = getContentType(ms.message);
-    const pushName = ms.pushName || 'Keith-Md User';
+    const pushName = ms.pushName || 'Silva-Md User';
     const quoted =
         type == 'extendedTextMessage' &&
         ms.message.extendedTextMessage.contextInfo != null
@@ -3428,7 +3428,7 @@ client.ev.on("connection.update", async (update) => {
     const { connection, lastDisconnect } = update;
 
     if (connection === "connecting") {
-        KeithLogger.info("Keith md is connecting..");
+        KeithLogger.info("Silva md is connecting..");
         reconnectAttempts = 0;
     }
 
@@ -3464,11 +3464,11 @@ if (connection === "open") {
 
     // Multi-colored text
     console.log(chalk.magentaBright('✨ ') +
-                chalk.cyanBright('KEITH MD') +
+                chalk.cyanBright('SILVA MD') +
                 chalk.magentaBright(' ✨') +
                 chalk.blueBright(' is now active and connected!\n'));
 
-    KeithLogger.success("✅ keith md is active , enjoy 😀");
+    KeithLogger.success("✅ silva md is active , enjoy 😀");
     reconnectAttempts = 0;
     startAutoBio();
     botExpirationDate();
@@ -3477,7 +3477,7 @@ if (connection === "open") {
         setTimeout(async () => {
             try {
                 const totalCommands = commands.filter((command) => command.pattern).length;
-                KeithLogger.success('🗿Keith Md is connected to Whatsapp and active💥');
+                KeithLogger.success('🗿Silva Md is connected to Whatsapp and active💥');
 
                 const currentBotName = botSettings.botname || botname;
                 const currentMode = botSettings.mode || mode;
@@ -3563,9 +3563,8 @@ client.ev.on('group-participants.update', async (keizzah) => {
     if (!settings) return;
 
     const getContextInfo = (mentions) => ({
-        mentionedJid: mentions,
-        forwardingScore: 999,
-        isForwarded: true
+        ...globalContextInfo,
+        mentionedJid: mentions
     });
 
     try {

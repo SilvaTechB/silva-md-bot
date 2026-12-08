@@ -93,7 +93,7 @@ keith({
         { type: 'suggest', suggestion: ['Show top scorers', 'View fixtures', 'Another league'] }
       ], {
         title: '📊 League Standings',
-        footer: '⚡ Data provided by Keith-MD Bot'
+        footer: '⚡ Data provided by Silva-MD Bot'
       });
 
     } catch (err) {
@@ -197,7 +197,7 @@ keith({
         { type: 'suggest', suggestion: ['Show standings', 'View fixtures', 'Another league'] }
       ], {
         title: '⚽ Top Scorers',
-        footer: '⚡ Data provided by Keith-MD Bot'
+        footer: '⚡ Data provided by Silva-MD Bot'
       });
 
     } catch (err) {
@@ -300,7 +300,7 @@ keith({
         { type: 'suggest', suggestion: ['Show standings', 'Show top scorers', 'Another league'] }
       ], {
         title: '📅 Upcoming Matches',
-        footer: '⚡ Data provided by Keith-MD Bot'
+        footer: '⚡ Data provided by Silva-MD Bot'
       });
 
     } catch (err) {
