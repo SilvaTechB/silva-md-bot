@@ -32,8 +32,10 @@ const botexpiration = process.env.BOT_EXPIRATION_DATE || "11/03/2140";
 const botUrl = process.env.BOT_PIC || "https://host.silvatech.co.ke/silvame.png";
 const botGurl = process.env.BOT_GURL || "https://github.com/SilvaTechB/silva-md-bot";
 const botTimezone = process.env.BOT_TIMEZONE || "Africa/Nairobi";
-const botBotname = process.env.BOTNAME || defaultSilvaMdBrand;
-const botPackname = process.env.BOT_PACKNAME || defaultSilvaMdBrand;
+// Fancy branding is intentional and takes precedence over static BOTNAME/BOT_PACKNAME
+// environment values so stale deployment settings cannot replace the shuffled brand.
+const botBotname = defaultSilvaMdBrand;
+const botPackname = defaultSilvaMdBrand;
 const botMode = process.env.BOT_MODE || "public";
 const botSessionName = process.env.BOT_SESSION_NAME || "silva-md";
 const autosocialdownload = process.env.AUTO_SOCIAL_DOWNLOAD || "false";

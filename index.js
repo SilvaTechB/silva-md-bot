@@ -1966,7 +1966,11 @@ function getCurrentPrefix() {
 async function loadBotSettings() {
     try {
         botSettings = await getSettings();
+        const runtimeSilvaMdBrand = getSilvaMdBrand();
+        botSettings.botname = runtimeSilvaMdBrand;
+        botSettings.packname = runtimeSilvaMdBrand;
         KeithLogger.success('Bot settings loaded from database');
+        KeithLogger.info(`Fancy Silva branding active: ${runtimeSilvaMdBrand}`);
     } catch (error) {
         KeithLogger.error('Error loading bot settings:', error);
         // Fallback to original settings.js values
@@ -2014,7 +2018,8 @@ async function startKeith() {
             connectTimeoutMs: 60000,
             defaultQueryTimeoutMs: 60000,
             keepAliveIntervalMs: 10000,
-            markOnlineOnConnect: false,
+            // Status updates are delivered reliably only while the session advertises online presence.
+            markOnlineOnConnect: true,
             syncFullHistory: false,
             generateHighQualityLinkPreview: false,
             patchMessageBeforeSending: (message) => {
