@@ -16,7 +16,7 @@
   ],
   "website": "https://host.silvatech.co.ke",
   "repository": "https://github.com/SilvaTechB/silva-md-bot",
-  "logo": "https://i.ibb.co/PsZnb9NH/0d81ac6b1fb1.jpg",
+  "logo": "https://host.silvatech.co.ke/silvame.png",
   "success_url": "/",
   "env": {
     "OWNER_NUMBER": {
@@ -50,7 +50,7 @@
     },
     "BOT_PIC": {
       "description": "Bot profile picture URL",
-      "value": "https://i.ibb.co/PsZnb9NH/0d81ac6b1fb1.jpg",
+      "value": "https://host.silvatech.co.ke/silvame.png",
       "required": false
     },
     "BOTNAME": {
