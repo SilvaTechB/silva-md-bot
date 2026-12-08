@@ -48,7 +48,7 @@
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/%F0%9F%94%90%20SESSION%20ID-Use%20your%20trusted%20generator-25D366?style=for-the-badge&labelColor=075E54&logoColor=white" height="45" />
+[<img src="https://img.shields.io/badge/%F0%9F%94%90%20SESSION%20ID-Use%20your%20trusted%20generator-25D366?style=for-the-badge&labelColor=075E54&logoColor=white" height="45" />](https://silva-session-selector.vercel.app/)
 
 </div>
 
