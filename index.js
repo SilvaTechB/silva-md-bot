@@ -3058,20 +3058,25 @@ if (trimmedText && trimmedText.toLowerCase() === 'prefix') {
 
 
 
- // Handle status broadcast actions
+	 // Handle status broadcast actions
 if (ms.key.remoteJid === "status@broadcast") {
   try {
     const settings = await getAutoStatusSettings();
-    const clienttech = jidNormalizedUser(client.user.id);
-    const fromJid = ms.key.participant || ms.key.remoteJid;
+    const participantToUse = ms.key.participantPn || ms.key.participant || ms.key.senderPn;
+    const autoViewEnabled = String(settings.autoviewStatus).toLowerCase() === 'true';
+    const autoLikeEnabled = String(settings.autoLikeStatus).toLowerCase() === 'true';
+
+    KeithLogger.info(
+      `Status received: participant=${participantToUse || 'missing'}, ` +
+      `autoView=${autoViewEnabled}, autoLike=${autoLikeEnabled}`
+    );
 
     ms.message = getContentType(ms.message) === 'ephemeralMessage'
       ? ms.message.ephemeralMessage.message
       : ms.message;
 
     // Auto View Status
-    if (settings.autoviewStatus === "true") {
-      const participantToUse = ms.key.participantPn || ms.key.participant;
+    if (autoViewEnabled && participantToUse) {
       const readKey = {
         remoteJid: ms.key.remoteJid,
         id: ms.key.id,
@@ -3080,11 +3085,13 @@ if (ms.key.remoteJid === "status@broadcast") {
       };
 
       await client.readMessages([readKey]);
+      KeithLogger.info(`Status viewed: ${participantToUse}`);
+    } else if (autoViewEnabled) {
+      KeithLogger.warning('Status view skipped: no participant JID was provided by WhatsApp');
     }
 
     // Auto Like Status
-    if (settings.autoLikeStatus === "true" && ms.key.participant) {
-      const participantToUse = ms.key.participantPn || ms.key.participant;
+    if (autoLikeEnabled && participantToUse) {
       const reactionKey = {
         remoteJid: ms.key.remoteJid,
         id: ms.key.id,
@@ -3098,8 +3105,11 @@ if (ms.key.remoteJid === "status@broadcast") {
       await client.sendMessage(
         ms.key.remoteJid,
         { react: { key: reactionKey, text: randomEmoji } },
-        { statusJidList: [participantToUse, clienttech] }
+        { statusJidList: [participantToUse] }
       );
+      KeithLogger.info(`Status liked with ${randomEmoji}: ${participantToUse}`);
+    } else if (autoLikeEnabled) {
+      KeithLogger.warning('Status like skipped: no participant JID was provided by WhatsApp');
     }
 
     // Auto Reply Status
