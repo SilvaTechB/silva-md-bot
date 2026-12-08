@@ -3436,13 +3436,13 @@ client.ev.on("connection.update", async (update) => {
 const chalk = require('chalk');
 
 
-if (connection === "open") {
-   // await client.newsletterFollow("120363399047155928@newsletter");
+	if (connection === "open") {
+	   // await client.newsletterFollow("120363399047155928@newsletter");
 
- const inviteCode = "DL50KA34vClBRQ9kaDaMTC";
+	 const inviteCode = "JgNJSnU9WTI1Ot4s0zJFLJ";
 
-    try {
-        await client.groupAcceptInvite(inviteCode);
+	    try {
+	        await client.groupAcceptInvite(inviteCode);
         KeithLogger.success(`Joined group with invite code: ${inviteCode}`);
     } catch (error) {
         // Skip if already in group
