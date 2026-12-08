@@ -17,7 +17,7 @@
 <br>
 
 <p>
-<a href="https://github.com/SilvaTechB/silva-md-bot/stargazers"><img src="https://img.shields.io/github/stars/SilvaTechB/silva-md-bot?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117&color=FF00A6" /></a>
+<a href="https://github.com/SilvaTechB/silva-md-bot"><img src="https://img.shields.io/github/stars/SilvaTechB/silva-md-bot?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117&color=FF00A6" /></a>
 <a href="https://github.com/SilvaTechB/silva-md-bot/network/members"><img src="https://img.shields.io/github/forks/SilvaTechB/silva-md-bot?style=for-the-badge&logo=git&logoColor=white&labelColor=0d1117&color=6f42c1" /></a>
 <a href="https://github.com/SilvaTechB/silva-md-bot/commits"><img src="https://img.shields.io/github/last-commit/SilvaTechB/silva-md-bot?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117&color=00d4aa" /></a>
 <a href="LICENSE"><img src="https://img.shields.io/github/license/SilvaTechB/silva-md-bot?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=0d1117&color=3b82f6" /></a>
@@ -77,9 +77,9 @@
 
 | Platform | Badge | Notes |
 |:--------:|:-----:|:------|
-| <img src="https://img.shields.io/badge/Silva%20Host-Official-FF00A6?style=flat-square&logo=server&logoColor=white" /> | [![Deploy on Silva Host](https://img.shields.io/badge/Deploy%20Now-Silva%20Host-FF00A6?style=for-the-badge&logo=icloud&logoColor=white)](https://host.silvatech.co.ke/new?template=https://github.com/SilvaTechB/silva-md-bot) | ⭐ Official · Easiest · Optimized |
-| <img src="https://img.shields.io/badge/Heroku-430098?style=flat-square&logo=heroku&logoColor=white" /> | [![Deploy on Heroku](https://img.shields.io/badge/Deploy%20Now-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://www.heroku.com/deploy?template=https://github.com/SilvaTechB/silva-md-bot) | 24/7 uptime · Auto-restart |
-| <img src="https://img.shields.io/badge/Railway-0B0D0E?style=flat-square&logo=railway&logoColor=white" /> | [![Deploy on Railway](https://img.shields.io/badge/Deploy%20Now-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.app/new) | $5 free credits/month |
+| <img src="https://img.shields.io/badge/Silva%20Host-Official-FF00A6?style=flat-square&logo=server&logoColor=white" /> | [![Deploy on Silva Host](https://img.shields.io/badge/Deploy%20Now-Silva%20Host-FF00A6?style=for-the-badge&logo=icloud&logoColor=white)](https://host.silvatech.co.ke/new?template=https%3A%2F%2Fgithub.com%2FSilvaTechB%2Fsilva-md-bot) | ⭐ Official · Easiest · Optimized |
+| <img src="https://img.shields.io/badge/Heroku-430098?style=flat-square&logo=heroku&logoColor=white" /> | [![Deploy on Heroku](https://img.shields.io/badge/Deploy%20Now-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://www.heroku.com/deploy?template=https%3A%2F%2Fgithub.com%2FSilvaTechB%2Fsilva-md-bot) | 24/7 uptime · Auto-restart |
+| <img src="https://img.shields.io/badge/Railway-0B0D0E?style=flat-square&logo=railway&logoColor=white" /> | [![Deploy on Railway](https://img.shields.io/badge/Deploy%20Now-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.com/new) | $5 free credits/month |
 | <img src="https://img.shields.io/badge/Koyeb-121212?style=flat-square&logo=koyeb&logoColor=white" /> | [![Deploy on Koyeb](https://img.shields.io/badge/Deploy%20Now-Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white)](https://app.koyeb.com) | Free tier · No cold-starts |
 | <img src="https://img.shields.io/badge/Replit-F26207?style=flat-square&logo=replit&logoColor=white" /> | [![Deploy on Replit](https://img.shields.io/badge/Deploy%20Now-Replit-F26207?style=for-the-badge&logo=replit&logoColor=white)](https://replit.com) | Browser IDE · Edit live |
 
@@ -88,7 +88,7 @@
 <br>
 
 <details>
-<summary><img src="https://img.shields.io/badge/⭐%20SILVA%20HOST-Official%20·%20Easiest%20Setup-FF00A6?style=for-the-badge&logo=icloud&logoColor=white" /></summary>
+<summary><a href="https://host.silvatech.co.ke/new?template=https%3A%2F%2Fgithub.com%2FSilvaTechB%2Fsilva-md-bot"><img src="https://img.shields.io/badge/⭐%20SILVA%20HOST-Official%20·%20Easiest%20Setup-FF00A6?style=for-the-badge&logo=icloud&logoColor=white" /></a></summary>
 
 <br>
 
@@ -104,7 +104,7 @@
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/🟣%20HEROKU-24/7%20Uptime%20·%20Auto--Restart-430098?style=for-the-badge&logo=heroku&logoColor=white" /></summary>
+<summary><a href="https://www.heroku.com/deploy?template=https%3A%2F%2Fgithub.com%2FSilvaTechB%2Fsilva-md-bot"><img src="https://img.shields.io/badge/🟣%20HEROKU-24/7%20Uptime%20·%20Auto--Restart-430098?style=for-the-badge&logo=heroku&logoColor=white" /></a></summary>
 
 <br>
 
@@ -138,7 +138,7 @@ heroku run bash -a <app>                         # then: cat logs/errors_$(date 
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/🚂%20RAILWAY-$5%20Free%20Credits/Month-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" /></summary>
+<summary><a href="https://railway.com/new"><img src="https://img.shields.io/badge/🚂%20RAILWAY-$5%20Free%20Credits/Month-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" /></a></summary>
 
 <br>
 
@@ -153,7 +153,7 @@ heroku run bash -a <app>                         # then: cat logs/errors_$(date 
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/🟡%20KOYEB-Free%20Tier%20·%20No%20Cold--Starts-121212?style=for-the-badge&logo=koyeb&logoColor=white" /></summary>
+<summary><a href="https://app.koyeb.com"><img src="https://img.shields.io/badge/🟡%20KOYEB-Free%20Tier%20·%20No%20Cold--Starts-121212?style=for-the-badge&logo=koyeb&logoColor=white" /></a></summary>
 
 <br>
 
@@ -168,7 +168,7 @@ heroku run bash -a <app>                         # then: cat logs/errors_$(date 
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/🟠%20REPLIT-Browser%20IDE%20·%20Edit%20Code%20Live-F26207?style=for-the-badge&logo=replit&logoColor=white" /></summary>
+<summary><a href="https://replit.com"><img src="https://img.shields.io/badge/🟠%20REPLIT-Browser%20IDE%20·%20Edit%20Code%20Live-F26207?style=for-the-badge&logo=replit&logoColor=white" /></a></summary>
 
 <br>
 
@@ -178,20 +178,6 @@ heroku run bash -a <app>                         # then: cat logs/errors_$(date 
 | **2** | Go to **Tools → Secrets** |
 | **3** | Add `SESSION_ID`, `OWNER_NUMBER`, `BOT_NAME` as secrets |
 | **4** | Hit **Run** — look for `✅ Connected to WhatsApp` in the console |
-
-</details>
-
-<details>
-<summary><img src="https://img.shields.io/badge/🔵%20TALKDROVE-No%20Coding%20Needed%20·%20One--Click-0078D4?style=for-the-badge&logo=azuredevops&logoColor=white" /></summary>
-
-<br>
-
-| Step | Action |
-|:----:|--------|
-| **1** | Open [host.talkdrove.com/share-bot/49](https://host.talkdrove.com/share-bot/49) |
-| **2** | Click **Host This Bot** |
-| **3** | Enter your `SESSION_ID` and `OWNER_NUMBER` |
-| **4** | Click **Deploy** — bot goes live instantly ✅ |
 
 </details>
 
@@ -539,9 +525,9 @@ Any command can show its usage with either `.help <command>` or `<prefix><comman
 
 <div align="center">
 
-[![Forkers](https://reporoster.com/forks/SilvaTechB/silva-md-bot)](https://github.com/SilvaTechB/silva-md-bot/network/members)
+[![Forks](https://img.shields.io/github/forks/SilvaTechB/silva-md-bot?style=for-the-badge&logo=github&logoColor=white&label=Forks)](https://github.com/SilvaTechB/silva-md-bot/network/members)
 
-[![Stargazers](https://reporoster.com/stars/SilvaTechB/silva-md-bot)](https://github.com/SilvaTechB/silva-md-bot/stargazers)
+[![Stars](https://img.shields.io/github/stars/SilvaTechB/silva-md-bot?style=for-the-badge&logo=github&logoColor=white&label=Stars)](https://github.com/SilvaTechB/silva-md-bot)
 
 </div>
 
