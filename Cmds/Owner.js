@@ -79,21 +79,31 @@ async function retrieveQuotedMedia({ quotedMsg, mek, client, from, store }) {
   const media = normalized[type];
   const mediaType = type.replace('Message', '').replace('ptv', 'video');
   const ctx = { reuploadRequest: client.updateMediaMessage, logger: console };
-  let buffer;
-  if (extracted?.isViewOnce && typeof downloadViewOnceMessage === 'function') {
-    buffer = await downloadViewOnceMessage(message, 'buffer', {}, ctx);
-  } else {
-    try {
-      buffer = await downloadMediaMessage(message, 'buffer', {}, ctx);
-    } catch (downloadError) {
-      if (!media) throw downloadError;
+  if (!media?.mediaKey && !media?.directPath && !media?.url) {
+    throw new Error('WhatsApp did not deliver the media to this device');
+  }
+  const attempts = [
+    async () => {
       const stream = await downloadContentFromMessage(media, mediaType);
       const chunks = [];
       for await (const chunk of stream) chunks.push(chunk);
-      buffer = Buffer.concat(chunks);
+      return Buffer.concat(chunks);
+    },
+    () => downloadMediaMessage({ ...message, message: normalized }, 'buffer', {}, ctx),
+  ];
+  if (extracted?.isViewOnce && typeof downloadViewOnceMessage === 'function') {
+    attempts.push(() => downloadViewOnceMessage(message, 'buffer', {}, ctx));
+  }
+  let lastError;
+  for (const attempt of attempts) {
+    try {
+      const buffer = await attempt();
+      if (buffer?.length) return { buffer, media, type };
+    } catch (err) {
+      lastError = err;
     }
   }
-  return { buffer, media, type };
+  throw lastError || new Error('Media download returned no data');
 }
 
 function pinGuards(conText) {

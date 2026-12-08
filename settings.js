@@ -61,6 +61,17 @@ const database = DATABASE_URL === './database.db'
         logging: false,
       });
 
+// Sequelize's alter-sync on SQLite rebuilds tables via *_backup copies and crashes if one is left over.
+if (database.getDialect() === 'sqlite') {
+  const define = database.define.bind(database);
+  database.define = (...args) => {
+    const model = define(...args);
+    const sync = model.sync.bind(model);
+    model.sync = (options = {}) => sync({ ...options, alter: false });
+    return model;
+  };
+}
+
 module.exports = {
   database,
   dev,

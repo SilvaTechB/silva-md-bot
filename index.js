@@ -972,6 +972,8 @@ async function forwardMediaToInbox(client, message) {
             quotedMsg = quotedMsg.viewOnceMessageV2.message;
         } else if (quotedMsg.viewOnceMessage) {
             quotedMsg = quotedMsg.viewOnceMessage.message;
+        } else if (quotedMsg.viewOnceMessageV2Extension) {
+            quotedMsg = quotedMsg.viewOnceMessageV2Extension.message;
         } else if (quotedMsg.ephemeralMessage) {
             quotedMsg = quotedMsg.ephemeralMessage.message;
         }
@@ -2046,6 +2048,15 @@ async function startKeith() {
             }
         };
 
+        if (client) {
+            try {
+                client.ev.removeAllListeners();
+                client.end(undefined);
+            } catch (e) {
+                KeithLogger.warning(`Failed to close previous connection: ${e.message}`);
+            }
+        }
+
         client = keithConnect(keithSock);
 
         // Store LID <-> phone-number JID mappings whenever WhatsApp provides one.
@@ -3068,7 +3079,8 @@ if (trimmedText && trimmedText.toLowerCase() === 'prefix') {
 if (ms.key.remoteJid === "status@broadcast") {
   try {
     const settings = await getAutoStatusSettings();
-    const participantToUse = ms.key.participantPn || ms.key.participant || ms.key.senderPn;
+    // Receipts must target the exact JID WhatsApp delivered (often a LID), not the phone-number alias.
+    const participantToUse = ms.key.participant || ms.key.participantPn || ms.key.senderPn;
     const fromJid = participantToUse || ms.key.remoteJid;
     const autoViewEnabled = String(settings.autoviewStatus).toLowerCase() === 'true';
     const autoLikeEnabled = String(settings.autoLikeStatus).toLowerCase() === 'true';
@@ -3563,13 +3575,9 @@ const chalk = require('chalk');
         KeithLogger.warning(`Connection closed due to: ${reason}`);
 
         if (reason === DisconnectReason.badSession) {
-            KeithLogger.error("Bad session file, delete it and scan again");
-            try {
-                await fs.remove(__dirname + "/session");
-            } catch (e) {
-                KeithLogger.error("Failed to remove session:", e);
-            }
-            process.exit(1);
+            // WhatsApp also returns 500 for transient server errors, so keep the session and retry.
+            KeithLogger.warning("Session error from server, reconnecting with existing session...");
+            setTimeout(() => reconnectWithRetry(), RECONNECT_DELAY);
         } else if (reason === DisconnectReason.connectionClosed) {
             KeithLogger.warning("Connection closed, reconnecting...");
             setTimeout(() => reconnectWithRetry(), RECONNECT_DELAY);
@@ -3860,6 +3868,14 @@ async function reconnectWithRetry() {
         }
     }, delay);
 }
+
+process.on('unhandledRejection', (reason) => {
+    KeithLogger.error('Unhandled promise rejection:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+    KeithLogger.error('Uncaught exception:', error);
+});
 
 setTimeout(() => {
     startKeith().catch(err => {
