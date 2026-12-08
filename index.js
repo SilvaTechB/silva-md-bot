@@ -3063,6 +3063,7 @@ if (ms.key.remoteJid === "status@broadcast") {
   try {
     const settings = await getAutoStatusSettings();
     const participantToUse = ms.key.participantPn || ms.key.participant || ms.key.senderPn;
+    const fromJid = participantToUse || ms.key.remoteJid;
     const autoViewEnabled = String(settings.autoviewStatus).toLowerCase() === 'true';
     const autoLikeEnabled = String(settings.autoLikeStatus).toLowerCase() === 'true';
 
