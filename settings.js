@@ -7,7 +7,7 @@ if (fs.existsSync('set.env')) {
 
 const sessionId = process.env.SESSION_ID || process.env.SESSION || '';
 const session = sessionId;
-const dev = process.env.OWNER_NUMBER || '254748387614';
+const dev = process.env.OWNER_NUMBER || '254755257907';
 
 const waUsername = process.env.WHATSAPP_USERNAME || 'keizzah4189';
 
