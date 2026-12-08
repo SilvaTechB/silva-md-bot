@@ -43,7 +43,7 @@ const AutoStatusDB = database.define('autostatus', {
 
 async function initAutoStatusDB() {
   try {
-    await AutoStatusDB.sync({ alter: true });
+    await AutoStatusDB.sync({ alter: database.getDialect() === 'postgres' });
     console.log('AutoStatus table ready');
 
     // Initialize with default values if empty
