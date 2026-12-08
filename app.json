@@ -55,7 +55,6 @@
     },
     "BOTNAME": {
       "description": "Bot display name",
-      "value": "SILVA-MD",
       "required": false
     },
     "WHATSAPP_USERNAME": {
