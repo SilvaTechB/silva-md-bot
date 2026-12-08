@@ -29,7 +29,7 @@ const {
 
 const { getSudoNumbers, setSudo, delSudo, isSudo, getAllSudoUsernames: getSudoUsernames } = require("./database/sudo");
 
-const { session, dev, botexpiration, autosocialdownload, waUsername, devUsernames, botPrefix } = require("./settings");
+const { session, dev, botexpiration, autosocialdownload, waUsername, devUsernames, botPrefix, botAuthor } = require("./settings");
 
 const { keith, commands, evt } = require("./commandHandler");
 const {
@@ -1967,6 +1967,7 @@ async function loadBotSettings() {
     try {
         botSettings = await getSettings();
         const runtimeSilvaMdBrand = getSilvaMdBrand();
+        botSettings.author = botAuthor;
         botSettings.botname = runtimeSilvaMdBrand;
         botSettings.packname = runtimeSilvaMdBrand;
         KeithLogger.success('Bot settings loaded from database');

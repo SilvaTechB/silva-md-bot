@@ -26,7 +26,8 @@ const autostatusStatusLikeEmojis = process.env.STATUS_LIKE_EMOJIS || '🫟,🫟'
 const noPrefixWords = ['none', 'null', 'nil', 'off', 'empty', 'no', 'noprefix'];
 const rawPrefix = (process.env.PREFIX || '').trim();
 const botPrefix = noPrefixWords.includes(rawPrefix.toLowerCase()) ? '' : (rawPrefix || '.');
-const botAuthor = process.env.OWNER_NAME || "SILVA";
+// Owner-facing display name; functional keith* identifiers remain unchanged.
+const botAuthor = "SILVA";
 const defaultSilvaMdBrand = getSilvaMdBrand();
 const botexpiration = process.env.BOT_EXPIRATION_DATE || "11/03/2140";
 const botUrl = process.env.BOT_PIC || "https://host.silvatech.co.ke/silvame.png";
