@@ -2646,10 +2646,80 @@ client.ev.on("messages.upsert", async ({ messages }) => {
 
 //========================================================================================================================
 
+function isStatusBroadcastMessage(message) {
+    return String(message?.key?.remoteJid || '').toLowerCase() === 'status@broadcast';
+}
+
+async function handleStatusBroadcastMessage(statusMessage) {
+    const key = statusMessage.key;
+    const settings = await getAutoStatusSettings();
+    const enabled = (value) => value === true || ['true', 'on'].includes(String(value).toLowerCase());
+    const participant = key.participant || key.participantPn || key.senderPn;
+    const statusJid = key.participantPn || key.senderPn || key.participant;
+    const autoViewEnabled = enabled(settings.autoviewStatus);
+    const autoLikeEnabled = enabled(settings.autoLikeStatus);
+
+    KeithLogger.info(
+        `Status received: id=${key.id || 'unknown'}, participant=${participant || 'missing'}, ` +
+        `autoView=${autoViewEnabled}, autoLike=${autoLikeEnabled}`
+    );
+
+    if (!participant) {
+        KeithLogger.warning(`Status ${key.id || 'unknown'} skipped because WhatsApp provided no participant JID`);
+        return;
+    }
+
+    if (autoViewEnabled) {
+        try {
+            await client.readMessages([{ ...key, remoteJid: 'status@broadcast', participant }]);
+            KeithLogger.info(`Status viewed: ${participant}`);
+        } catch (error) {
+            KeithLogger.error(`Status view failed for ${participant}:`, error);
+        }
+    }
+
+    if (autoLikeEnabled) {
+        try {
+            const emojis = String(settings.statusLikeEmojis || '')
+                .split(',')
+                .map((emoji) => emoji.trim())
+                .filter(Boolean);
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)] || '👍';
+            const reactionKey = { ...key, remoteJid: 'status@broadcast', participant };
+            await client.sendMessage(
+                'status@broadcast',
+                { react: { key: reactionKey, text: randomEmoji } },
+                { statusJidList: [statusJid] }
+            );
+            KeithLogger.info(`Status liked with ${randomEmoji}: ${statusJid}`);
+        } catch (error) {
+            KeithLogger.error(`Status like failed for ${statusJid}:`, error);
+        }
+    }
+
+    if (enabled(settings.autoReplyStatus) && !key.fromMe) {
+        try {
+            await client.sendMessage(statusJid, { text: settings.statusReplyText }, { quoted: statusMessage });
+        } catch (error) {
+            KeithLogger.error(`Status reply failed for ${statusJid}:`, error);
+        }
+    }
+}
+
 //========================================================================================================================
 client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
+    for (const message of messages || []) {
+        if (message?.message && message?.key && isStatusBroadcastMessage(message)) {
+            try {
+                await handleStatusBroadcastMessage(message);
+            } catch (error) {
+                KeithLogger.error('Status handler error:', error);
+            }
+        }
+    }
+
     const ms = messages[0];
-    if (!ms?.message || !ms?.key) return;
+    if (!ms?.message || !ms?.key || isStatusBroadcastMessage(ms)) return;
 
 
 
@@ -3075,75 +3145,6 @@ if (trimmedText && trimmedText.toLowerCase() === 'prefix') {
 
 
 
-	 // Handle status broadcast actions
-if (ms.key.remoteJid === "status@broadcast") {
-  try {
-    const settings = await getAutoStatusSettings();
-    // Receipts must target the exact JID WhatsApp delivered (often a LID), not the phone-number alias.
-    const participantToUse = ms.key.participant || ms.key.participantPn || ms.key.senderPn;
-    const fromJid = participantToUse || ms.key.remoteJid;
-    const autoViewEnabled = String(settings.autoviewStatus).toLowerCase() === 'true';
-    const autoLikeEnabled = String(settings.autoLikeStatus).toLowerCase() === 'true';
-
-    KeithLogger.info(
-      `Status received: participant=${participantToUse || 'missing'}, ` +
-      `autoView=${autoViewEnabled}, autoLike=${autoLikeEnabled}`
-    );
-
-    ms.message = getContentType(ms.message) === 'ephemeralMessage'
-      ? ms.message.ephemeralMessage.message
-      : ms.message;
-
-    // Auto View Status
-    if (autoViewEnabled && participantToUse) {
-      const readKey = {
-        remoteJid: ms.key.remoteJid,
-        id: ms.key.id,
-        fromMe: ms.key.fromMe,
-        participant: participantToUse
-      };
-
-      await client.readMessages([readKey]);
-      KeithLogger.info(`Status viewed: ${participantToUse}`);
-    } else if (autoViewEnabled) {
-      KeithLogger.warning('Status view skipped: no participant JID was provided by WhatsApp');
-    }
-
-    // Auto Like Status
-    if (autoLikeEnabled && participantToUse) {
-      const reactionKey = {
-        remoteJid: ms.key.remoteJid,
-        id: ms.key.id,
-        fromMe: ms.key.fromMe,
-        participant: participantToUse
-      };
-
-      const emojis = settings.statusLikeEmojis?.split(',') || ['👍'];
-      const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-
-      await client.sendMessage(
-        ms.key.remoteJid,
-        { react: { key: reactionKey, text: randomEmoji } },
-        { statusJidList: [participantToUse] }
-      );
-      KeithLogger.info(`Status liked with ${randomEmoji}: ${participantToUse}`);
-    } else if (autoLikeEnabled) {
-      KeithLogger.warning('Status like skipped: no participant JID was provided by WhatsApp');
-    }
-
-    // Auto Reply Status
-    if (settings.autoReplyStatus === "true" && !ms.key.fromMe) {
-      await client.sendMessage(
-        fromJid,
-        { text: settings.statusReplyText },
-        { quoted: ms }
-      );
-    }
-
-  } catch (error) {
-    console.error("Error handling status broadcast:", error);
-  }
-}
 
     //========================================================================================================================
     //antilink

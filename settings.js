@@ -18,7 +18,7 @@ const devUsernames = (process.env.DEV_USERNAMES
 );
 
 const autostatusAutoviewStatus = process.env.AUTOVIEW_STATUS || 'true';
-const autostatusAutoLikeStatus = process.env.AUTOLIKE_STATUS || 'false';
+const autostatusAutoLikeStatus = process.env.AUTOLIKE_STATUS || 'true';
 const autostatusAutoReplyStatus = process.env.AUTOREPLY_STATUS || 'false';
 const autostatusStatusReplyText = process.env.STATUS_REPLY_TEXT || '✅ Status Viewed By Silva Md';
 const autostatusStatusLikeEmojis = process.env.STATUS_LIKE_EMOJIS || '🫟,🫟';
