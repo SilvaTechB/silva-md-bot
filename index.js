@@ -2061,6 +2061,49 @@ async function startKeith() {
 
         client = keithConnect(keithSock);
 
+        // [WA-EVENT] raw event diagnostics. Set DEBUG_EVENTS=true on the host to log
+        // every event WhatsApp delivers, so we can confirm whether status broadcasts
+        // arrive at all. Secrets and media payloads are never printed.
+        if (String(process.env.DEBUG_EVENTS || '').trim().toLowerCase() === 'true') {
+            const evOriginalEmit = client.ev.emit.bind(client.ev);
+            client.ev.emit = (eventName, ...eventArgs) => {
+                try {
+                    if (eventName === 'creds.update') {
+                        console.log('[WA-EVENT] creds.update: (redacted)');
+                    } else {
+                        const serialized = JSON.stringify(eventArgs, (key, value) => {
+                            if (value && (value.type === 'Buffer' || value instanceof Uint8Array)) {
+                                const size = value.data ? value.data.length : value.length;
+                                return `[binary data, ${size} bytes]`;
+                            }
+                            if (typeof value === 'string' && value.length > 300) {
+                                return `${value.slice(0, 300)}...`;
+                            }
+                            return value;
+                        });
+                        const truncated = serialized.length > 1500
+                            ? `${serialized.slice(0, 1500)}... (truncated)`
+                            : serialized;
+                        console.log(`[WA-EVENT] ${eventName}: ${truncated}`);
+
+                        if (eventName === 'messages.upsert') {
+                            const msgs = eventArgs[0]?.messages || [];
+                            msgs.forEach((m, i) => {
+                                const jid = m?.key?.remoteJid || 'unknown';
+                                const sender = m?.key?.participantPn || m?.key?.participant || m?.key?.senderPn || 'none';
+                                const types = Object.keys(m?.message || {}).join(',') || 'empty';
+                                console.log(`[WA-EVENT] messages.upsert[${i}] remoteJid=${jid} sender=${sender} messageTypes=${types}${jid === 'status@broadcast' ? '  <<< STATUS BROADCAST ARRIVED' : ''}`);
+                            });
+                        }
+                    }
+                } catch (e) {
+                    console.log(`[WA-EVENT] failed to serialize ${eventName}: ${e.message}`);
+                }
+                return evOriginalEmit(eventName, ...eventArgs);
+            };
+            KeithLogger.warning('Diagnostic mode ON: every WhatsApp event is being logged as [WA-EVENT]');
+        }
+
         // Store LID <-> phone-number JID mappings whenever WhatsApp provides one.
         client.ev.on('lid-mapping.update', async ({ lid, pn }) => {
             try {

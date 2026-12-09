@@ -80,6 +80,11 @@
     "SESSION_ID": {
       "description": "Optional Silva~<gzip-base64> WhatsApp session payload; leave blank to pair with a QR code.",
       "required": true
+    },
+    "DEBUG_EVENTS": {
+      "description": "Diagnostic mode (true/false): logs every raw WhatsApp event as [WA-EVENT]. Enable only while troubleshooting.",
+      "value": "false",
+      "required": false
     }
   },
   "buildpacks": [

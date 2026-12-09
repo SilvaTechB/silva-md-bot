@@ -303,6 +303,7 @@ Never commit the real Neon connection string. Add the single `DATABASE_URL` valu
 | `AUTO_REACT_MESSAGES` | `false` | React to ordinary incoming messages with a 15-second per-chat cooldown |
 | `READ_MESSAGE` | `false` | Auto blue-tick all messages |
 | `DEBUG` | `false` | Verbose logging |
+| `DEBUG_EVENTS` | `false` | Diagnostic mode: log every raw WhatsApp event as `[WA-EVENT]` (use to verify status broadcasts arrive) |
 
 ---
 
