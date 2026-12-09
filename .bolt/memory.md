@@ -2,16 +2,19 @@
 
 ## Product intent & audience
 
-- WhatsApp bot (Node.js, Baileys-based) with features including viewing statuses (marking them as seen) and retrieving view-once media (photos/videos, and presumably voice notes).
+- WhatsApp bot (Node.js, Baileys-based) branded **Silva MD**, with features including viewing statuses (marking them as seen) and retrieving view-once media (photos/videos, presumably voice notes).
 - User is non-technical; expects the bot to run persistently without re-scanning QR codes.
+- User wants the bot to feel like a full-featured "Silva MD" assistant — homepage should communicate real purpose (media tools, group management, automation, setup flow, command discovery), not just a placeholder animation.
 
 ## Brand personality & voice
 
-- Not yet inferred.
+- Silva MD presented as a capable, real WhatsApp assistant; landing page should be meaningful and feature-oriented rather than decorative.
 
 ## Visual design & UX direction
 
-- Not yet inferred.
+- `public/index.html` is the bot's homepage, served by `index.js`.
+- Original homepage was just a graph/animation; replaced with a responsive Silva MD landing page covering purpose, media tools, group management, automation features, setup flow, and command discovery.
+- Landing page must stay responsive for phones and desktops.
 
 ## Decisions, constraints & rationale
 
