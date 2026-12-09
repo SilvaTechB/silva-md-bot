@@ -18,22 +18,22 @@
 ## Decisions, constraints & rationale
 
 - Status viewing/liking bug history:
-  - First fix: moved status handling to an early, batch-safe handler (processes every status in batch, runs before other handlers, uses correct sender/recipient identifiers, per-status logging, viewing and liking independent).
-  - Status viewing still failed in production. Log diagnosis: bot connects but receives **no status events at all** — the problem is upstream of the handler. Root cause hypothesis: some Baileys versions filter out `status@broadcast` before `messages.upsert` unless explicitly configured.
-  - Latest fix: added socket option to disable Baileys's broadcast/status filtering so status messages reach the handler. Existing viewing/liking logic kept intact.
+  - First fix: moved status handling to an early, batch-safe handler (processes every status in batch, runs before other handlers, correct sender/recipient identifiers, per-status logging, viewing/liking independent).
+  - Still failed in production: bot connects but receives **no status events at all**. Root cause hypothesis: some Baileys versions filter out `status@broadcast` before `messages.upsert`.
+  - Fix applied: socket option to disable Baileys's broadcast/status filtering; existing viewing/liking logic kept intact.
+- **Diagnostic mode added (unverified):** opt-in `DEBUG_EVENTS` env var (default off) that taps the central event processor and logs every raw WhatsApp event with tag `[WA-EVENT]` (chat, sender, message type); status broadcasts get marker `<<< STATUS BROADCAST ARRIVED`. Credentials redacted, media shown as size only, long payloads truncated. Documented in readme and Heroku settings with "enable only while troubleshooting" note.
 - Auto-like default: deployment template says on, runtime default was off; aligned runtime default to on for fresh installs. Existing DBs may still have it saved off — user told to run `.autolikestatus on` once and restart.
-- Storage uses multiple databases/stores; a schema "auto-upgrade" step breaks the local SQLite file and leaves half-finished copies that crash startup.
-  - Partial fix: skip auto-upgrade for the status-settings store (online DB only). ~24 other stores still need the same change.
+- Storage uses multiple databases/stores; a schema "auto-upgrade" step breaks the local SQLite file and crashes startup. Partial fix: skip auto-upgrade for the status-settings store (online DB only); ~24 other stores still need the same change.
 - Diagnosed but unfixed issues:
   - No global error handling; a stray error can kill the whole bot.
   - Reconnects leak old socket connections, degrading performance over time.
   - Transient WhatsApp server errors treated as auth failure: bot deletes login and shuts down, forcing QR re-scan.
   - View-once media extraction gives up after first failed download method instead of trying alternatives; doesn't recognize view-once voice notes.
-- Local sandbox setup fails installing an image-editing dependency; bot can't be started/tested in-session, so fixes are unverified — production log analysis is the primary debugging method.
+- Local sandbox can't run the bot (image-editing dependency install fails); production log analysis is the primary debugging method.
 
 ## Open questions & assumptions
 
-- **Unresolved: status viewing still not working.** Latest fix (disable Baileys status filtering) not yet verified. Verification plan: deploy, post a fresh status, check logs for "Status received" then "Status viewed" or a failure reason. If no "Status received" appears, WhatsApp itself isn't delivering statuses to the linked device.
+- **Unresolved: status viewing still not working.** Two unverified fixes pending: (1) disable Baileys status filtering, (2) `DEBUG_EVENTS` diagnostic mode. Verification plan: deploy with `DEBUG_EVENTS=true`, post a fresh status, check logs — marker present → events arrive, focus on viewing/liking actions; `[WA-EVENT]` lines but no marker → WhatsApp isn't delivering statuses to the linked device; no `[WA-EVENT]` lines at all → connection/session problem. Turn `DEBUG_EVENTS` off after capture.
 - Assumed remaining stores should skip auto-upgrade like the status-settings store (verify per-store).
 - Whether reconnect handling should reuse a single socket or cleanly dispose of old ones.
 - Whether transient disconnects vs. real logouts can be reliably distinguished to avoid deleting valid logins.
