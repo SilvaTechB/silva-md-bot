@@ -2021,6 +2021,8 @@ async function startKeith() {
             connectTimeoutMs: 60000,
             defaultQueryTimeoutMs: 60000,
             keepAliveIntervalMs: 10000,
+            // Keep broadcast messages enabled so status updates reach messages.upsert.
+            shouldIgnoreJid: () => false,
             // Status updates are delivered reliably only while the session advertises online presence.
             markOnlineOnConnect: true,
             syncFullHistory: false,
