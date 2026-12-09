@@ -3,83 +3,503 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Silva Tech -am tired 😫</title>
+    <meta name="description" content="Silva MD is a dependable WhatsApp assistant for automation, media, groups, status tools, and everyday conversations.">
+    <title>Silva MD | WhatsApp Assistant</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --ink-950: #07131b;
+            --ink-900: #0b2028;
+            --ink-800: #12343b;
+            --ink-700: #25515a;
+            --paper: #f4f7f3;
+            --paper-strong: #ffffff;
+            --muted: #60757a;
+            --line: rgba(10, 47, 55, 0.13);
+            --teal-700: #0b6b6a;
+            --teal-600: #0d8980;
+            --teal-100: #d9f1ec;
+            --lime-400: #c9e86b;
+            --amber-400: #f2c66d;
+            --shadow: 0 24px 70px rgba(6, 35, 40, 0.12);
         }
 
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
         body {
+            margin: 0;
+            color: var(--ink-950);
+            background: var(--paper);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        .shell {
+            width: min(1160px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: relative;
+            z-index: 2;
             display: flex;
-            justify-content: center;
             align-items: center;
-            height: 100vh;
-            background: #000;
+            justify-content: space-between;
+            padding: 24px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            color: var(--ink-950);
+            background: var(--lime-400);
+            border-radius: 12px;
+            box-shadow: 0 8px 18px rgba(93, 123, 35, 0.2);
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            color: var(--ink-700);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .nav a { transition: color 180ms ease; }
+        .nav a:hover { color: var(--teal-700); }
+
+        .nav-cta {
+            padding: 10px 16px;
+            color: var(--paper-strong) !important;
+            background: var(--ink-900);
+            border-radius: 999px;
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 70px;
+            align-items: center;
+            min-height: 590px;
+            padding: 64px 0 96px;
             overflow: hidden;
         }
 
-        .container {
+        .hero::before {
             position: absolute;
-            top: 20%;
-            height: 90%;
-            display: flex;
-            justify-content: center;
+            z-index: -1;
+            top: 20px;
+            right: -180px;
+            width: 520px;
+            height: 520px;
+            content: "";
+            background: radial-gradient(circle, rgba(201, 232, 107, 0.45), rgba(201, 232, 107, 0) 66%);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            display: inline-flex;
             align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            color: var(--teal-700);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
         }
 
-        .circle {
+        .eyebrow::before {
+            width: 28px;
+            height: 2px;
+            content: "";
+            background: var(--teal-600);
+        }
+
+        h1, h2, h3, p { margin-top: 0; }
+
+        h1 {
+            max-width: 650px;
+            margin-bottom: 24px;
+            color: var(--ink-950);
+            font-size: clamp(46px, 6.4vw, 82px);
+            font-weight: 800;
+            letter-spacing: -0.075em;
+            line-height: 0.98;
+        }
+
+        h1 span { color: var(--teal-700); }
+
+        .hero-copy {
+            max-width: 570px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 20px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        .button:hover { transform: translateY(-2px); }
+
+        .button-primary {
+            color: var(--paper-strong);
+            background: var(--teal-700);
+            box-shadow: 0 12px 24px rgba(11, 107, 106, 0.2);
+        }
+
+        .button-primary:hover { background: var(--ink-900); }
+
+        .button-secondary {
+            color: var(--ink-800);
+            border-color: var(--line);
+            background: rgba(255, 255, 255, 0.62);
+        }
+
+        .button-secondary:hover { box-shadow: 0 10px 24px rgba(6, 35, 40, 0.08); }
+
+        .hero-panel {
+            position: relative;
+            min-height: 390px;
+            padding: 28px;
+            color: var(--paper-strong);
+            background: var(--ink-900);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .hero-panel::after {
             position: absolute;
-            background: transparent;
-            width: calc(var(--i) * 2.5vmin);
-            aspect-ratio: 1;
+            right: -100px;
+            bottom: -140px;
+            width: 360px;
+            height: 360px;
+            content: "";
+            border: 1px solid rgba(201, 232, 107, 0.28);
             border-radius: 50%;
-            border: 3px solid rgb(0, 255, 13);
-            transform-style: preserve-3d;
-            transform: rotateX(70deg) translateZ(50px);
-            animation: animate 3s ease-in-out calc(var(--i) * 0.08s) infinite;
-            box-shadow: 0 0 15px rgb(124, 124, 124),
-                inset 0 0 15px rgb(124, 124, 124);
+            box-shadow: 0 0 0 22px rgba(201, 232, 107, 0.05), 0 0 0 44px rgba(201, 232, 107, 0.04);
         }
 
-        @keyframes animate {
-            0%,
-            100% {
-                transform: rotateX(70deg) translateZ(50px) translateY(0);
-                filter: hue-rotate(0);
-            }
+        .panel-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 22px;
+            color: rgba(255, 255, 255, 0.65);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
 
-            50% {
-                transform: rotateX(70deg) translateZ(50px) translateY(-50vmin);
-                filter: hue-rotate(360deg);
-            }
+        .online {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--lime-400);
+            letter-spacing: 0.02em;
+        }
+
+        .online::before {
+            width: 7px;
+            height: 7px;
+            content: "";
+            background: var(--lime-400);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px rgba(201, 232, 107, 0.12);
+        }
+
+        .panel-content { position: relative; z-index: 1; padding-top: 44px; }
+
+        .panel-content h2 {
+            max-width: 350px;
+            margin-bottom: 16px;
+            font-size: 35px;
+            letter-spacing: -0.05em;
+            line-height: 1.05;
+        }
+
+        .panel-content p {
+            max-width: 330px;
+            color: rgba(255, 255, 255, 0.68);
+            line-height: 1.65;
+        }
+
+        .command-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 11px 14px;
+            color: var(--lime-400);
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+        }
+
+        .command-line span { color: rgba(255, 255, 255, 0.42); }
+
+        .section { padding: 86px 0; }
+        .section-tint { background: #eaf2ed; }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 34px;
+        }
+
+        h2 {
+            margin-bottom: 0;
+            color: var(--ink-950);
+            font-size: clamp(32px, 4vw, 48px);
+            letter-spacing: -0.06em;
+            line-height: 1.08;
+        }
+
+        .section-heading p {
+            max-width: 390px;
+            margin-bottom: 3px;
+            color: var(--muted);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feature-card {
+            padding: 26px;
+            background: var(--paper-strong);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(6, 35, 40, 0.08); }
+
+        .feature-number {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            margin-bottom: 28px;
+            color: var(--teal-700);
+            background: var(--teal-100);
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .feature-card h3 { margin-bottom: 9px; font-size: 20px; letter-spacing: -0.03em; }
+        .feature-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .workflow-intro p { max-width: 390px; color: var(--muted); line-height: 1.7; }
+
+        .steps { display: grid; gap: 24px; }
+        .step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
+
+        .step-number {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            color: var(--paper-strong);
+            background: var(--teal-700);
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .step h3 { margin: 0 0 5px; font-size: 17px; }
+        .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+        .footer {
+            padding: 28px 0;
+            color: rgba(255, 255, 255, 0.6);
+            background: var(--ink-950);
+            font-size: 13px;
+        }
+
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .footer strong { color: var(--paper-strong); }
+
+        @media (max-width: 800px) {
+            .nav { gap: 14px; }
+            .nav a:not(.nav-cta) { display: none; }
+            .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 36px; }
+            .hero-panel { min-height: 340px; }
+            .feature-grid, .workflow { grid-template-columns: 1fr; }
+            .workflow { gap: 36px; }
+            .section-heading { display: block; }
+            .section-heading p { margin-top: 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .shell { width: min(100% - 28px, 1160px); }
+            .topbar { padding: 16px 0; }
+            .brand { font-size: 12px; }
+            h1 { font-size: 54px; }
+            .hero { min-height: auto; padding: 48px 0 70px; }
+            .hero-panel { padding: 22px; border-radius: 22px; }
+            .section { padding: 64px 0; }
+            .footer-inner { align-items: flex-start; flex-direction: column; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="circle" style="--i:0;"></div>
-        <div class="circle" style="--i:1;"></div>
-        <div class="circle" style="--i:2;"></div>
-        <div class="circle" style="--i:3;"></div>
-        <div class="circle" style="--i:4;"></div>
-        <div class="circle" style="--i:5;"></div>
-        <div class="circle" style="--i:6;"></div>
-        <div class="circle" style="--i:7;"></div>
-        <div class="circle" style="--i:8;"></div>
-        <div class="circle" style="--i:9;"></div>
-        <div class="circle" style="--i:10;"></div>
-        <div class="circle" style="--i:11;"></div>
-        <div class="circle" style="--i:12;"></div>
-        <div class="circle" style="--i:13;"></div>
-        <div class="circle" style="--i:14;"></div>
-        <div class="circle" style="--i:15;"></div>
-        <div class="circle" style="--i:16;"></div>
-        <div class="circle" style="--i:17;"></div>
-        <div class="circle" style="--i:18;"></div>
-        <div class="circle" style="--i:19;"></div>
-        <div class="circle" style="--i:20;"></div>
-    </div>
+    <header class="shell topbar">
+        <a class="brand" href="#top" aria-label="Silva MD home">
+            <span class="brand-mark">SM</span>
+            <span>Silva MD</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+            <a href="#capabilities">Capabilities</a>
+            <a href="#workflow">How it works</a>
+            <a class="nav-cta" href="#connect">Connect bot</a>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="shell hero">
+            <div>
+                <div class="eyebrow">WhatsApp automation, made useful</div>
+                <h1>A smarter way to run your <span>WhatsApp.</span></h1>
+                <p class="hero-copy">Silva MD is a practical WhatsApp assistant for media, groups, status tools, conversations, and the small tasks that take up your day.</p>
+                <div class="actions">
+                    <a class="button button-primary" href="#connect">Explore Silva MD</a>
+                    <a class="button button-secondary" href="#capabilities">See capabilities</a>
+                </div>
+            </div>
+
+            <aside class="hero-panel" aria-label="Silva MD status">
+                <div class="panel-label">
+                    <span>Silva workspace</span>
+                    <span class="online">Ready to help</span>
+                </div>
+                <div class="panel-content">
+                    <h2>Useful tools. One familiar chat.</h2>
+                    <p>Give Silva a command, reply to a message, or simply ask for help. The bot keeps everyday automation close to where your conversations already happen.</p>
+                    <div class="command-line"><span>$</span> .menu</div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section section-tint" id="capabilities">
+            <div class="shell">
+                <div class="section-heading">
+                    <h2>Built for real conversations.</h2>
+                    <p>From quick media actions to group protection, Silva MD brings the tools together without making WhatsApp feel complicated.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="feature-number">01</div>
+                        <h3>Media, on demand</h3>
+                        <p>Download public media, create stickers, convert files, and recover supported view-once content with simple chat commands.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-number">02</div>
+                        <h3>Groups under control</h3>
+                        <p>Manage group activity with welcome messages, moderation tools, anti-link protection, warnings, and useful admin actions.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-number">03</div>
+                        <h3>A bot that remembers</h3>
+                        <p>Use notes, saved conversations, configurable preferences, automatic status tools, and a growing collection of everyday commands.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="workflow">
+            <div class="shell workflow">
+                <div class="workflow-intro">
+                    <div class="eyebrow">Designed for simple use</div>
+                    <h2>Start with a message. Make it yours.</h2>
+                    <p>Silva MD stays out of the way until you need it. Commands are discoverable, settings are adjustable, and the experience is built around the chat you already know.</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div><h3>Connect your WhatsApp</h3><p>Pair the bot once and keep your account linked while Silva handles the background work.</p></div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div><h3>Discover the command menu</h3><p>Send <strong>.menu</strong> to browse tools for media, groups, fun, utility, and owner controls.</p></div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div><h3>Automate the routine</h3><p>Turn on the features that fit your chats, then let Silva respond when it is useful.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-tint" id="connect">
+            <div class="shell section-heading">
+                <div>
+                    <div class="eyebrow">Your assistant, your rules</div>
+                    <h2>Ready when your chats are.</h2>
+                </div>
+                <a class="button button-primary" href="/">Open Silva MD</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="shell footer-inner">
+            <span><strong>Silva MD</strong> — a WhatsApp assistant by Silva Tech.</span>
+            <span>Built for helpful automation.</span>
+        </div>
+    </footer>
 </body>
 </html>
