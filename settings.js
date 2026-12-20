@@ -50,6 +50,21 @@ const database = DATABASE_URL === './database.db'
         dialect: 'sqlite',
         storage: DATABASE_URL,
         logging: false,
+        // Many plugins init/write tables concurrently at startup; a single
+        // connection + busy timeout prevents SQLITE_BUSY: database is locked.
+        pool: { max: 1, min: 0, acquire: 60000, idle: 10000 },
+        retry: { max: 10 },
+        hooks: {
+          afterConnect: async (connection) => {
+            const run = (sql) => new Promise((resolve) => {
+              if (typeof connection.run === 'function') connection.run(sql, () => resolve());
+              else resolve();
+            });
+            await run('PRAGMA journal_mode=WAL;');
+            await run('PRAGMA busy_timeout=30000;');
+            await run('PRAGMA synchronous=NORMAL;');
+          },
+        },
       })
     : new Sequelize(DATABASE_URL, {
         dialect: 'postgres',
