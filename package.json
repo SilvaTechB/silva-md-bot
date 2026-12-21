@@ -15,10 +15,10 @@
     "silva-md",
     "silva-tech"
   ],
-  "author": "keithkeizzah",
+  "author": "SilvaTechB",
   "license": "ISC",
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:bwmxmdbaileys",
+    "@whiskeysockets/baileys": "npm:keithbaileys",
     "axios": "^1.2.5",
     "gifted-btns": "latest",
     "adm-zip": "latest",
