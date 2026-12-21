@@ -15,7 +15,7 @@
     "silva-md",
     "silva-tech"
   ],
-  "author": "keithkeizzah",
+  "author": "SilvaTechB",
   "license": "ISC",
   "dependencies": {
     "@whiskeysockets/baileys": "npm:keithbaileys",
