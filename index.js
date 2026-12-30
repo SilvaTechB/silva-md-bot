@@ -1,43 +1,37 @@
 'use strict';
-// Silva MD loader: fetches remote-us index.html, follows the INDEX
-// link to remote index.js and evals it. Cache-busting query +
-// no-cache headers are REQUIRED: raw.githubusercontent.com caches
-// ~5 minutes, so a restart right after a remote push otherwise
-// loads the previous build (autolike old-format incident 2026-12-27).
+// Silva MD loader: resolve remote-us main HEAD via GitHub API, then fetch
+// index.js raw at that exact commit SHA. Branch raw URLs are CDN-cached
+// (Cache-Control max-age=300), so a restart right after a remote push can
+// load the previous build. A commit-pinned raw URL is immutable and
+// bypasses that cache entirely. Falls back to cache-busted branch raw.
 const axios = require('axios');
-const cheerio = require('cheerio');
 const crypto = require('crypto');
 
-const INDEX_HTML = 'https://raw.githubusercontent.com/SilvaTechN/remote-us/refs/heads/main/index.html';
+const REPO = 'SilvaTechN/remote-us';
+const BRANCH_RAW = `https://raw.githubusercontent.com/${REPO}/refs/heads/main/index.js`;
 const bust = (url) => `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`;
-const noCache = { headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' } };
+const noCache = { headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache', 'User-Agent': 'SilvaMD-Loader' } };
 
-async function fetchAlphaUrl() {
+async function fetchRemote() {
+  let url = null;
   try {
-    const page = await axios.get(bust(INDEX_HTML), noCache);
-    const $ = cheerio.load(page.data);
-    const href = $("a:contains('INDEX')").attr('href');
-    if (!href) throw new Error('INDEX not found on the webpage.❌');
-    console.log('File fetched successfully ✅✅:');
-    const script = await axios.get(bust(href), noCache);
-    const code = typeof script.data === 'string' ? script.data : String(script.data);
-    const sha = crypto.createHash('sha256').update(code).digest('hex').slice(0, 12);
-    console.log(`[Loader] remote index.js url=${href} bytes=${code.length} sha256=${sha}`);
-    console.log('Script loaded successfully✅✅!');
-    eval(code);
-    console.log('JID verified:', verifyJid('silva@s.whatsapp.net'));
-  } catch (error) {
-    console.error('❌Error:', error.message || error);
+    const ref = await axios.get(`https://api.github.com/repos/${REPO}/git/ref/heads/main`, {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'SilvaMD-Loader' },
+      timeout: 15000,
+    });
+    const sha = ref.data?.object?.sha;
+    if (sha) url = `https://raw.githubusercontent.com/${REPO}/${sha}/index.js`;
+    console.log(`[Loader] remote-us main HEAD=${sha || 'unknown'}`);
+  } catch (e) {
+    console.error('[Loader] HEAD resolve failed, falling back to branch raw:', e.message || e);
   }
+  const target = url || bust(BRANCH_RAW);
+  const script = await axios.get(target, { ...noCache, timeout: 30000, responseType: 'text', transformResponse: [(d) => d] });
+  const code = typeof script.data === 'string' ? script.data : String(script.data);
+  const hash = crypto.createHash('sha256').update(code).digest('hex').slice(0, 12);
+  const version = (code.match(/remote version=([^\s'"]+)/) || [])[1] || 'unknown';
+  console.log(`[Loader] remote index.js url=${target} bytes=${code.length} sha256=${hash} version=${version}`);
+  eval(code);
 }
 
-function verifyJid(jid) {
-  if (!jid.endsWith('@s.whatsapp.net')) {
-    console.error('Invalid JID format❌:', jid);
-    return false;
-  }
-  console.log('Your verified JID:', jid);
-  return true;
-}
-
-fetchAlphaUrl();
+fetchRemote().catch((error) => console.error('[Loader] Error:', error.message || error));
